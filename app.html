@@ -1231,6 +1231,15 @@ function render(){
     </div>`;
   renderSidebar(); renderContent(); attachGlobalListeners();
   if(typeof STATE.lastSaveOk!=='undefined') setSaveStatus(STATE.lastSaveOk);
+  window.supabaseClient.auth.getUser().then(({ data }) => {
+
+    if (data.user && window.initializeUserBar) {
+
+        window.initializeUserBar(data.user);
+
+    }
+});
+
 }
 function renderSidebar(){
   const sb=document.getElementById('sidebar');

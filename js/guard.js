@@ -53,23 +53,27 @@ async function requireLogin() {
 
 function initializeUserBar(user) {
 
-    const email = document.getElementById("userEmail");
+    console.log("initializeUserBar()");
+    console.log("User:", user);
 
-    const logoutButton =
-        document.getElementById("logoutBtn");
+    const email = document.getElementById("userEmail");
+    const logoutButton = document.getElementById("logoutBtn");
+
+    console.log("Email element:", email);
 
     if (email) {
 
+        console.log("Setting email to:", user.email);
+
         email.textContent = user.email;
+
+        console.log("Email after set:", email.textContent);
 
     }
 
     if (logoutButton) {
 
-        logoutButton.addEventListener(
-            "click",
-            logout
-        );
+        logoutButton.addEventListener("click", logout);
 
     }
 
@@ -90,3 +94,5 @@ async function logout() {
     window.location.replace(LOGIN_PAGE);
 
 }
+
+window.initializeUserBar = initializeUserBar;
