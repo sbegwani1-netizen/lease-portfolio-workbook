@@ -1,13 +1,5 @@
 #authBar {
 
-    position: fixed;
-
-    top: 12px;
-
-    right: 350px;
-
-    z-index: 9999;
-
     display: flex;
 
     align-items: center;
