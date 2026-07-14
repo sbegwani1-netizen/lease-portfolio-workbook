@@ -75,11 +75,11 @@
         <li><a href="#idea">About</a></li>
         <li><a href="#explore">What We Explore</a></li>
         <li><a href="#audience">Who It Is For</a></li>
-        <li><a href="#member">Join Note Zero</a></li>
+        <!-- <li><a href="#member">Join Note Zero</a></li> -->
       </ul>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-outline" data-login-trigger>Member Login</button>
+        <a class="btn btn-outline" href="engines.html">Engines</a>
         <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
       </div>
 
@@ -96,10 +96,10 @@
         <li><a href="#idea">About</a></li>
         <li><a href="#explore">What We Explore</a></li>
         <li><a href="#audience">Who It Is For</a></li>
-        <li><a href="#member">Join Note Zero</a></li>
+        <!-- <li><a href="#member">Join Note Zero</a></li> -->
       </ul>
       <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
-      <button type="button" class="btn btn-outline" data-login-trigger>Member Login</button>
+      <a class="btn btn-outline" href="engines.html">Engines</a>
     </div>
   </div>
 </header>
@@ -131,7 +131,7 @@
           </div>
 
           <p class="hero-login-wrap">
-            <button type="button" class="hero-login" data-login-trigger>Already a member? Log in</button>
+            <a class="hero-login" href="engines.html">Explore Reporting Engines</a>
           </p>
         </div>
 
@@ -320,7 +320,7 @@
           </p>
           <div class="member-cta">
             <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
-            <button type="button" class="btn btn-outline" data-login-trigger>Member Login</button>
+            <a class="btn btn-outline" href="engines.html">Explore Engines</a>
           </div>
         </div>
 
@@ -354,7 +354,7 @@
         <p>Everything after that is drafting.</p>
         <div class="btns">
           <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
-          <button type="button" class="btn btn-outline" data-login-trigger>Member Login</button>
+          <a class="btn btn-outline" href="engines.html">Explore Engines</a>
         </div>
         <div class="rule" aria-hidden="true"></div>
       </div>
@@ -386,79 +386,6 @@
     </div>
   </div>
 </footer>
-
-<!-- ============================================================
-     Login Modal
-     Authentication is handled by auth.js using Supabase.
-     ============================================================ -->
-<div class="modal-overlay" id="login-overlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true"
-       aria-labelledby="login-title" aria-describedby="login-desc" id="login-modal">
-    <div class="modal__strip" aria-hidden="true"></div>
-
-    <div class="modal__head">
-      <div>
-        <h2 id="login-title">Welcome back to Note Zero</h2>
-        <p id="login-desc">Access your member resources and financial reporting notes.</p>
-      </div>
-      <button type="button" class="modal__close" id="login-close" aria-label="Close login">✕</button>
-    </div>
-
-    <div class="modal__body">
-      <!-- Status region: announced to screen readers, never colour-only -->
-      <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-
-      <form id="login-form" novalidate>
-        <div class="field">
-          <label for="login-email">Email address</label>
-          <input class="input" type="email" id="login-email" name="email"
-                 autocomplete="email" required
-                 aria-describedby="email-error" aria-invalid="false">
-          <p class="field-error" id="email-error"></p>
-        </div>
-
-        <div class="field">
-          <label for="login-password">Password</label>
-          <div class="input-wrap">
-            <input class="input" type="password" id="login-password" name="password"
-                   autocomplete="current-password" required
-                   aria-describedby="password-error" aria-invalid="false">
-            <button type="button" class="toggle-pw" id="toggle-pw"
-                    aria-label="Show password" aria-pressed="false">Show</button>
-          </div>
-          <p class="field-error" id="password-error"></p>
-        </div>
-
-        <div class="field-row">
-          <label class="checkbox" for="remember">
-            <input type="checkbox" id="remember" name="remember">
-            Remember me
-          </label>
-          <a class="link-sm" href="YOUR_PASSWORD_RESET_LINK">Forgot password?</a>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block" id="login-submit">
-          <span class="spinner" aria-hidden="true"></span>
-          <span id="login-submit-text">Log in</span>
-        </button>
-      </form>
-
-      <div class="modal__alt">
-        <a class="btn btn-outline btn-block" href="YOUR_MEMBER_ACCESS_LINK">Request member access</a>
-        <p>
-          Not yet a member?
-          <a class="link-sm" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join the Note Zero community.</a>
-        </p>
-      </div>
-
-      <p class="privacy-note">
-        <strong>Privacy.</strong> Your login details should only ever be processed through the secure
-        authentication service connected to this site. Authentication is not yet connected — nothing you
-        type here is stored or transmitted.
-      </p>
-    </div>
-  </div>
-</div>
 
 <!-- ============================================================
      OPTIONAL MEMBER VIEW — DEVELOPMENT PREVIEW ONLY

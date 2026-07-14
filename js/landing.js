@@ -267,3 +267,12 @@ if (CONFIG.devPreviewMemberView === true) {
 }
 
 document.body.classList.remove("no-js");
+
+// Automatically open login modal if redirected from another page
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("login") === "true") {
+
+    openLogin();
+
+}
