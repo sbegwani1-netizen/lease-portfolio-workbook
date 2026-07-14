@@ -1,99 +1,85 @@
 // ======================================================
-// Route Guard
+// Note Zero Route Guard
+// Protects authenticated pages
 // ======================================================
 
-const LOGIN_PAGE = "login.html";
+document.addEventListener(
 
-document.addEventListener("DOMContentLoaded", async () => {
+    "DOMContentLoaded",
 
-    const user = await requireLogin();
+    async () => {
 
-    if (user) {
+        // Verify the user is logged in
+        const authenticated =
+            await requireLogin();
+
+        if (!authenticated) {
+
+            return;
+
+        }
+
+        // Load current user
+        const user =
+            await getCurrentUser();
+
+        if (!user) {
+
+            return;
+
+        }
 
         initializeUserBar(user);
 
     }
 
-});
+);
 
 
-async function requireLogin() {
-
-    try {
-
-        const {
-
-            data: { session }
-
-        } = await window.supabaseClient.auth.getSession();
-
-        if (!session) {
-
-            window.location.replace(LOGIN_PAGE);
-
-            return null;
-
-        }
-
-        return session.user;
-
-    }
-    catch (err) {
-
-        console.error(err);
-
-        window.location.replace(LOGIN_PAGE);
-
-        return null;
-
-    }
-
-}
-
-
+/**
+ * Displays the logged-in user's information.
+ *
+ * @param {Object} user
+ */
 function initializeUserBar(user) {
 
-    console.log("initializeUserBar()");
-    console.log("User:", user);
-
-    const email = document.getElementById("userEmail");
-    const logoutButton = document.getElementById("logoutBtn");
-
-    console.log("Email element:", email);
+    const email =
+        document.getElementById("userEmail");
 
     if (email) {
 
-        console.log("Setting email to:", user.email);
-
-        email.textContent = user.email;
-
-        console.log("Email after set:", email.textContent);
+        email.textContent =
+            user.email;
 
     }
+
+    const logoutButton =
+        document.getElementById("logoutBtn");
 
     if (logoutButton) {
 
-        logoutButton.addEventListener("click", logout);
+        logoutButton.addEventListener(
+
+            "click",
+
+            async () => {
+
+                const confirmed = confirm(
+                    "Are you sure you want to logout?"
+                );
+
+                if (!confirmed) {
+
+                    return;
+
+                }
+
+                await logout();
+
+            }
+
+        );
 
     }
 
 }
-
-const LANDING_PAGE = "index.html";
-
-async function logout() {
-
-    const confirmed = confirm(
-        "Are you sure you want to logout?"
-    );
-
-    if (!confirmed)
-        return;
-
-    await window.supabaseClient.auth.signOut();
-
-    window.location.replace(LANDING_PAGE);
-
-}
-
-window.initializeUserBar = initializeUserBar;

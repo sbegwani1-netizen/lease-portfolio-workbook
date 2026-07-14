@@ -1,155 +1,65 @@
 // ======================================================
-// Authentication Module
+// Note Zero Authentication Module
+// Handles all Supabase authentication
 // ======================================================
 
+console.log("✅ auth.js loaded");
+
 const APP_PAGE = "app.html";
-const LOGIN_PAGE = "login.html";
-
-/**
- * Runs when the page loads.
- */
-document.addEventListener("DOMContentLoaded", () => {
-
-    console.log("Auth.js loaded");
-
-    // Make sure Supabase is available
-    if (!window.supabaseClient) {
-        console.error("Supabase client not initialized.");
-        return;
-    }
-
-    // Attach Login button event
-    const loginButton = document.getElementById("loginBtn");
-
-    if (loginButton) {
-        loginButton.addEventListener("click", login);
-    }
-
-    // Allow Enter key to submit login
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-            login();
-        }
-    });
-
-// Only check session on the login page
-const isLoginPage =
-    window.location.pathname.endsWith("index.html") ||
-    window.location.pathname === "/" ||
-    window.location.pathname.endsWith("/");
-
-if (isLoginPage) {
-
-    checkSession();
-
-}
-
-});
-
+const LANDING_PAGE = "index.html";
 
 /**
  * Login using email and password.
+ *
+ * @param {string} email
+ * @param {string} password
+ *
+ * @returns {Promise<Object>}
  */
-async function login() {
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
-    const loginButton = document.getElementById("loginBtn");
-
-    message.textContent = "";
-    message.style.color = "red";
-
-    if (!email || !password) {
-        message.textContent = "Please enter your email and password.";
-        return;
-    }
+async function login(email, password) {
 
     try {
 
-        loginButton.disabled = true;
-        loginButton.textContent = "Signing In...";
-
-        const { error } =
+        const { data, error } =
             await window.supabaseClient.auth.signInWithPassword({
 
-                email: email,
-
-                password: password
+                email,
+                password
 
             });
 
         if (error) {
 
-            message.textContent = error.message;
+            return {
 
-            return;
+                success: false,
 
-        }
+                message: error.message
 
-        message.style.color = "green";
-        message.textContent = "Login successful.";
-
-        setTimeout(() => {
-
-            window.location.href = APP_PAGE;
-
-        }, 500);
-
-    }
-    catch (err) {
-
-        console.error(err);
-
-        message.textContent =
-            "Unable to connect to Supabase.";
-
-    }
-    finally {
-
-        loginButton.disabled = false;
-        loginButton.textContent = "Login";
-
-    }
-
-}
-
-
-/**
- * Redirect logged-in users directly to the application.
- */
-async function checkSession() {
-
-    try {
-
-        const {
-
-            data: { session },
-
-            error
-
-        } = await window.supabaseClient.auth.getSession();
-
-        if (error) {
-
-            console.error(error);
-
-            return;
+            };
 
         }
 
-        if (session) {
+        return {
 
-            console.log("User already logged in.");
+            success: true,
 
-            window.location.href = APP_PAGE;
+            user: data.user
 
-        }
+        };
 
     }
-    catch (err) {
+    catch (error) {
 
-        console.error(err);
+        console.error(error);
+
+        return {
+
+            success: false,
+
+            message: "Unable to connect to Note Zero."
+
+        };
 
     }
 
@@ -161,24 +71,202 @@ async function checkSession() {
  */
 async function logout() {
 
-    await window.supabaseClient.auth.signOut();
+    try {
 
-    window.location.href = LOGIN_PAGE;
+        await window.supabaseClient.auth.signOut();
+
+        window.location.replace(LANDING_PAGE);
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+    }
 
 }
 
 
 /**
- * Get currently logged-in user.
+ * Returns the authenticated user.
  */
 async function getCurrentUser() {
 
     const {
 
-        data: { user }
+        data: { user },
+
+        error
 
     } = await window.supabaseClient.auth.getUser();
+
+    if (error) {
+
+        return null;
+
+    }
 
     return user;
 
 }
+
+
+/**
+ * Returns the current session.
+ */
+async function getSession() {
+
+    const {
+
+        data: { session },
+
+        error
+
+    } = await window.supabaseClient.auth.getSession();
+
+    if (error) {
+
+        return null;
+
+    }
+
+    return session;
+
+}
+
+
+/**
+ * Returns true if a user is logged in.
+ */
+async function isLoggedIn() {
+
+    const session =
+        await getSession();
+
+    return session !== null;
+
+}
+
+
+/**
+ * Redirects logged-in users to app.html.
+ * Used only on index.html.
+ */
+async function redirectIfLoggedIn() {
+
+    if (await isLoggedIn()) {
+
+        window.location.replace(APP_PAGE);
+
+    }
+
+}
+
+
+/**
+ * Redirects anonymous users to landing page.
+ * Used only on app.html.
+ */
+async function requireLogin() {
+
+    if (!(await isLoggedIn())) {
+
+        window.location.replace(LANDING_PAGE);
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+/**
+ * Sends a password reset email.
+ */
+async function resetPassword(email) {
+
+    try {
+
+        const { error } =
+            await window.supabaseClient.auth.resetPasswordForEmail(
+
+                email,
+
+                {
+
+                    redirectTo:
+                        window.location.origin
+
+                }
+
+            );
+
+        if (error) {
+
+            return {
+
+                success: false,
+
+                message: error.message
+
+            };
+
+        }
+
+        return {
+
+            success: true,
+
+            message:
+                "Password reset email sent."
+
+        };
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+        return {
+
+            success: false,
+
+            message:
+                "Unable to send password reset email."
+
+        };
+
+    }
+
+}
+
+
+/**
+ * Automatically redirect authenticated users
+ * away from the landing page.
+ */
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    async () => {
+
+        const isLandingPage =
+
+            window.location.pathname.endsWith("index.html") ||
+
+            window.location.pathname === "/" ||
+
+            window.location.pathname.endsWith("/");
+
+        if (isLandingPage) {
+
+            await redirectIfLoggedIn();
+
+        }
+
+    }
+
+);

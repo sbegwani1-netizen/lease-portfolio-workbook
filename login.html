@@ -5,11 +5,32 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <title>Sign In | Lease Portfolio</title>
+    <title>Member Login | Note Zero</title>
 
-    <link rel="stylesheet" href="css/login.css">
+    <!-- Google Fonts -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="css/login.css">
+
+    <!-- Supabase -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -21,55 +42,301 @@
 
 <body>
 
-    <div class="login-container">
+<div class="page">
 
-        <div class="login-card">
+    <!-- ========================================= -->
+    <!-- Left Branding Panel                       -->
+    <!-- ========================================= -->
 
-            <h1>Lease Portfolio</h1>
+    <section class="branding">
 
-            <p class="subtitle">
-                Sign in to continue
-            </p>
+        <a
+            href="index.html"
+            class="logo">
 
-            <div class="form-group">
+            Note Zero
 
-                <label>Email</label>
+        </a>
 
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email">
+        <span class="tag">
+
+            Financial Reporting Knowledge Community
+
+        </span>
+
+        <h1>
+
+            Welcome Back.
+
+        </h1>
+
+        <p class="intro">
+
+            Sign in to access your lease portfolio,
+            financial reporting tools, practical
+            examples and exclusive member resources.
+
+        </p>
+
+        <div class="feature-list">
+
+            <div class="feature">
+
+                <span>✓</span>
+
+                <div>
+
+                    <strong>Lease Portfolio Workbook</strong>
+
+                    <p>
+                        Calculate and manage lease
+                        accounting with ease.
+                    </p>
+
+                </div>
 
             </div>
 
-            <div class="form-group">
+            <div class="feature">
 
-                <label>Password</label>
+                <span>✓</span>
 
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password">
+                <div>
+
+                    <strong>Financial Reporting Notes</strong>
+
+                    <p>
+
+                        Practical guidance for Ind AS,
+                        IFRS and Companies Act.
+
+                    </p>
+
+                </div>
 
             </div>
 
-            <button id="loginBtn">
+            <div class="feature">
 
-                Login
+                <span>✓</span>
 
-            </button>
+                <div>
 
-            <p id="message"></p>
+                    <strong>Growing Knowledge Base</strong>
 
-            <div class="footer-links">
+                    <p>
 
-                <a href="#">Forgot Password?</a>
+                        Articles, examples,
+                        templates and calculators.
+
+                    </p>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- Login Panel                               -->
+    <!-- ========================================= -->
+
+    <section class="login-panel">
+
+        <div class="login-card">
+
+            <div class="card-header">
+
+                <h2>
+
+                    Member Login
+
+                </h2>
+
+                <p>
+
+                    Access your Note Zero account.
+
+                </p>
+
+            </div>
+
+            <form
+                class="login-form"
+                onsubmit="return false;">
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address
+
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="name@example.com">
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+                    <div class="password-container">
+
+                        <input
+                            id="password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password">
+
+                        <button
+                            id="togglePassword"
+                            type="button">
+
+                            SHOW
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox">
+
+                        <span>
+
+                            Remember Me
+
+                        </span>
+
+                    </label>
+
+                    <a href="#">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <button
+                    id="loginBtn"
+                    class="primary-button">
+
+                    Log In
+
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="separator">
+
+                <span>
+
+                    OR
+
+                </span>
+
+            </div>
+
+            <button
+                class="secondary-button"
+                onclick="location.href='mailto:info@notezero.in'">
+
+                Request Member Access
+
+            </button>
+
+            <div class="footer">
+
+                <p>
+
+                    Don't have an account?
+
+                    <a href="index.html">
+
+                        Explore Note Zero
+
+                    </a>
+
+                </p>
+
+            </div>
+
+            <div class="privacy">
+
+                <h4>
+
+                    Privacy
+
+                </h4>
+
+                <p>
+
+                    Your credentials are securely
+                    processed through our authentication
+                    service. Note Zero never stores
+                    your password.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+const password =
+    document.getElementById("password");
+
+const toggle =
+    document.getElementById("togglePassword");
+
+toggle.addEventListener("click", () => {
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        toggle.textContent = "HIDE";
+
+    }
+    else {
+
+        password.type = "password";
+
+        toggle.textContent = "SHOW";
+
+    }
+
+});
+
+</script>
 
 </body>
 
