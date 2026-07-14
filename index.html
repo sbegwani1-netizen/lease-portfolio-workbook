@@ -1,76 +1,1376 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D1540">
 
-    <meta charset="UTF-8">
+<!-- ============================================================
+     SEO / SOCIAL
+     ============================================================ -->
+<title>Note Zero | The Thinking Before Financial Reporting</title>
+<meta name="description" content="Note Zero explores the decisions, judgements, disclosures and stories that shape financial reporting before the numbers reach Note 1.">
+<link rel="canonical" href="YOUR_CANONICAL_URL">
+<link rel="icon" href="assest/note-zero-favicon.png" type="image/png">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Note Zero">
+<meta property="og:title" content="Note Zero | The Thinking Before Financial Reporting">
+<meta property="og:description" content="Note Zero explores the decisions, judgements, disclosures and stories that shape financial reporting before the numbers reach Note 1.">
+<meta property="og:url" content="YOUR_CANONICAL_URL">
+<meta property="og:image" content="note-zero-og-image.jpg">
 
-    <title>Sign In | Lease Portfolio</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Note Zero | The Thinking Before Financial Reporting">
+<meta name="twitter:description" content="Note Zero explores the decisions, judgements, disclosures and stories that shape financial reporting before the numbers reach Note 1.">
+<meta name="twitter:image" content="note-zero-og-image.jpg">
 
-    <link rel="stylesheet" href="css/login.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Note Zero",
+  "url": "YOUR_CANONICAL_URL",
+  "logo": "note-zero-logo.png",
+  "description": "A financial reporting knowledge community exploring the judgements, assumptions and disclosures that shape financial statements before Note 1.",
+  "sameAs": ["YOUR_LINKEDIN_LINK"]
+}
+</script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Fonts: Space Grotesk (display) · Inter (body) · JetBrains Mono (references) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <script src="js/config.js"></script>
+<style>
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root{
+  /* Brand — drawn from the Note Zero monogram gradient */
+  --primary:#0D1540;          /* deep navy — start of the logo gradient */
+  --secondary:#2653F1;        /* electric blue — end of the logo gradient */
+  --accent:#C6F14E;           /* lime — used once, as a terminal mark */
 
-    <script src="js/auth.js"></script>
+  /* Surfaces */
+  --bg:#F4F6FC;               /* page background */
+  --surface:#FFFFFF;          /* panel background */
+  --surface-tint:#E8EDFE;     /* blue tint */
 
+  /* Text */
+  --text:#0E1330;             /* primary text */
+  --text-2:#3A415E;           /* secondary text */
+  --muted:#5B6284;            /* muted text (AA on white) */
+  --faint:#7B829E;            /* non-essential metadata only */
+  --on-dark:#EDF0FA;
+  --on-dark-muted:#A7AFCD;
+
+  /* Lines */
+  --line:#DDE3F2;
+  --line-soft:#EAEEF9;
+  --line-dark:#2A3160;
+
+  /* States */
+  --success:#2F9E62;
+  --success-bg:#E4F4EB;
+  --warning:#B87F1F;
+  --warning-bg:#FBF1DC;
+  --error:#C0392E;
+  --error-bg:#FBE9E8;
+
+  /* Spacing scale */
+  --s-1:4px;  --s-2:8px;  --s-3:12px; --s-4:16px;
+  --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --s-9:96px; --s-10:128px;
+
+  /* Shape */
+  --radius:3px;
+  --radius-lg:4px;
+  --shadow:0 1px 2px rgba(13,21,64,.04);
+  --shadow-lift:0 18px 50px -20px rgba(13,21,64,.30);
+
+  /* Layout */
+  --maxw:1120px;
+  --readw:640px;
+
+  /* Type */
+  --font-display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+  --font-body:'Inter','Helvetica Neue',Arial,sans-serif;
+  --font-mono:'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:88px;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:var(--secondary);text-decoration:none;}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.015em;line-height:1.15;margin:0;}
+p{margin:0;}
+
+:focus-visible{
+  outline:2px solid var(--secondary);
+  outline-offset:3px;
+  border-radius:2px;
+}
+.skip-link{
+  position:absolute;left:var(--s-4);top:-100px;z-index:200;
+  background:var(--primary);color:#fff;padding:10px 16px;border-radius:var(--radius);
+  font-size:14px;font-weight:600;transition:top .18s var(--ease);
+}
+.skip-link:focus{top:var(--s-4);}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--s-5);}
+
+/* Section reference labels — 0.1 … 0.6 (structure encodes the brand) */
+.ref{
+  font-family:var(--font-mono);font-size:11px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--secondary);
+  display:block;margin-bottom:var(--s-3);
+}
+.ref--dark{color:#7E9BFF;}
+
+.eyebrow-rule{width:36px;height:2px;background:var(--secondary);margin-bottom:var(--s-4);}
+
+/* ============================================================
+   3. IDENTITY STRIP + HEADER
+   ============================================================ */
+.idstrip{
+  height:3px;
+  background:linear-gradient(90deg,var(--primary) 0%,var(--secondary) 62%,var(--accent) 100%);
+}
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,246,252,.88);
+  backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s var(--ease),background .2s var(--ease);
+}
+.site-header.is-stuck{border-bottom-color:var(--line);background:rgba(244,246,252,.96);}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s-5);height:72px;}
+
+.brand{display:flex;align-items:center;gap:var(--s-3);}
+.brand img{width:40px;height:40px;display:block;flex:0 0 auto;}
+.brand-name{
+  font-family:var(--font-display);font-weight:700;font-size:16px;
+  letter-spacing:.02em;color:var(--text);line-height:1.1;
+}
+.brand-name span{
+  display:block;font-family:var(--font-mono);font-weight:400;font-size:9.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;
+}
+
+.nav-links{display:flex;align-items:center;gap:var(--s-6);margin:0;padding:0;list-style:none;}
+.nav-links a{
+  position:relative;font-size:14.5px;font-weight:500;color:var(--text-2);padding:6px 0;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--secondary);transform:scaleX(0);transform-origin:left;
+  transition:transform .22s var(--ease);
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+.nav-actions{display:flex;align-items:center;gap:var(--s-3);}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.01em;
+  padding:11px 20px;border-radius:var(--radius);border:1px solid transparent;
+  cursor:pointer;text-align:center;
+  transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);
+}
+.btn-primary{background:var(--secondary);color:#fff;border-color:var(--secondary);}
+.btn-primary:hover{background:#1B45D8;border-color:#1B45D8;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--line);}
+.btn-outline:hover{border-color:var(--secondary);color:var(--secondary);transform:translateY(-1px);}
+.btn-invert{background:#fff;color:var(--primary);border-color:#fff;}
+.btn-invert:hover{background:var(--surface-tint);border-color:var(--surface-tint);transform:translateY(-1px);}
+.btn-ghost-dark{background:transparent;color:var(--on-dark);border-color:var(--line-dark);}
+.btn-ghost-dark:hover{border-color:#7E9BFF;color:#fff;transform:translateY(-1px);}
+.btn-block{width:100%;padding:13px 20px;font-size:15px;}
+
+/* Mobile menu */
+.nav-toggle{
+  display:none;align-items:center;justify-content:center;
+  width:42px;height:42px;background:transparent;border:1px solid var(--line);
+  border-radius:var(--radius);cursor:pointer;
+}
+.nav-toggle span{display:block;width:16px;height:1.5px;background:var(--text);position:relative;}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--text);
+  transition:transform .2s var(--ease),opacity .2s var(--ease);
+}
+.nav-toggle span::before{top:-5px;}
+.nav-toggle span::after{top:5px;}
+.nav-toggle[aria-expanded="true"] span{background:transparent;}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg);}
+
+.mobile-menu{
+  display:none;border-top:1px solid var(--line);background:var(--surface);
+  padding:var(--s-4) 0 var(--s-6);
+}
+.mobile-menu.is-open{display:block;}
+.mobile-menu ul{list-style:none;margin:0 0 var(--s-4);padding:0;}
+.mobile-menu li + li{border-top:1px solid var(--line-soft);}
+.mobile-menu a{
+  display:block;padding:14px 0;font-size:16px;font-weight:500;color:var(--text);
+}
+.mobile-menu .btn{width:100%;}
+.mobile-menu .btn + .btn{margin-top:var(--s-2);}
+
+/* ============================================================
+   4. HERO
+   ============================================================ */
+.hero{padding:var(--s-9) 0 var(--s-8);}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:var(--s-8);align-items:center;
+}
+.hero h1{
+  font-size:clamp(34px,4.6vw,58px);font-weight:700;
+  margin-bottom:var(--s-5);
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--primary) 10%,var(--secondary) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{
+  font-size:17.5px;color:var(--muted);max-width:var(--readw);margin-bottom:var(--s-4);
+}
+.hero-line{
+  font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--text);
+  padding-left:var(--s-4);border-left:2px solid var(--secondary);
+  margin-bottom:var(--s-6);
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;}
+.hero-login{
+  font-size:14px;color:var(--muted);background:none;border:none;padding:6px 0;
+  cursor:pointer;font-family:var(--font-body);
+  border-bottom:1px solid var(--line);
+  transition:color .18s var(--ease),border-color .18s var(--ease);
+}
+.hero-login:hover{color:var(--secondary);border-bottom-color:var(--secondary);}
+.hero-login-wrap{margin-top:var(--s-5);}
+
+/* Hero device: a notes index, opened one line earlier than usual */
+.notes-index{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:var(--s-6) var(--s-5);box-shadow:var(--shadow);
+}
+.notes-index__label{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);padding-bottom:var(--s-3);border-bottom:1px solid var(--line-soft);
+  margin-bottom:var(--s-4);
+}
+.note-zero-row{
+  border:1px solid var(--secondary);border-radius:var(--radius);
+  background:var(--surface-tint);
+  padding:var(--s-4);margin-bottom:var(--s-4);
+}
+.note-zero-row .n{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--secondary);display:block;margin-bottom:6px;
+}
+.note-zero-row .t{
+  font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--primary);
+  line-height:1.45;
+}
+.note-row{
+  display:flex;gap:var(--s-4);padding:11px 0;border-bottom:1px solid var(--line-soft);
+  color:var(--faint);font-size:14px;
+}
+.note-row:last-child{border-bottom:none;}
+.note-row .n{font-family:var(--font-mono);font-size:12px;min-width:56px;}
+.notes-index__foot{
+  margin-top:var(--s-4);padding-top:var(--s-3);border-top:1px solid var(--line-soft);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint);
+}
+
+/* ============================================================
+   5. SECTIONS — shared
+   ============================================================ */
+.section{padding:var(--s-9) 0;border-top:1px solid var(--line);}
+.section-head{max-width:var(--readw);margin-bottom:var(--s-7);}
+.section-head h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:var(--s-4);}
+.section-head p{color:var(--muted);font-size:16.5px;}
+
+/* 0.1 — The idea */
+.idea-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s-8);}
+.idea-statement h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:var(--s-5);}
+.idea-statement p + p{margin-top:var(--s-4);}
+.idea-statement .lede{
+  font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--text);
+  line-height:1.45;
+}
+.idea-statement .body{color:var(--muted);font-size:16.5px;}
+.idea-statement .close{
+  margin-top:var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--line);
+  font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--primary);
+}
+.questions{list-style:none;margin:0;padding:0;counter-reset:q;}
+.questions li{
+  counter-increment:q;
+  display:grid;grid-template-columns:44px 1fr;gap:var(--s-4);
+  padding:var(--s-4) 0;border-bottom:1px solid var(--line);
+  font-family:var(--font-display);font-weight:500;font-size:17.5px;color:var(--text-2);
+  transition:color .2s var(--ease),transform .2s var(--ease);
+}
+.questions li:first-child{border-top:1px solid var(--line);}
+.questions li::before{
+  content:"0." counter(q);
+  font-family:var(--font-mono);font-weight:400;font-size:11.5px;letter-spacing:.06em;
+  color:var(--faint);padding-top:7px;
+}
+.questions li:hover{color:var(--primary);transform:translateX(3px);}
+.questions li:nth-child(even){padding-left:var(--s-5);}
+
+/* 0.2 — What Note Zero explores (set as a contents list, not cards) */
+.explore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-8);}
+.explore-item{
+  display:grid;grid-template-columns:52px 1fr;gap:var(--s-4);
+  padding:var(--s-6) 0;border-top:1px solid var(--line);
+}
+.explore-item .idx{
+  font-family:var(--font-mono);font-size:11.5px;color:var(--secondary);padding-top:5px;
+}
+.explore-item h3{font-size:19px;font-weight:600;margin-bottom:var(--s-2);}
+.explore-item p{color:var(--muted);font-size:15.5px;line-height:1.6;}
+
+/* 0.3 — Who it is for */
+.audience{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:var(--s-8) var(--s-7);box-shadow:var(--shadow);
+}
+.audience h2{font-size:clamp(24px,2.7vw,32px);font-weight:700;max-width:760px;margin-bottom:var(--s-5);}
+.audience .body{color:var(--muted);max-width:var(--readw);margin-bottom:var(--s-6);font-size:16.5px;}
+.audience-list{
+  list-style:none;margin:0 0 var(--s-7);padding:0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s-3) var(--s-6);
+  max-width:900px;
+}
+.audience-list li{
+  display:flex;gap:var(--s-3);align-items:baseline;color:var(--text-2);font-size:15.5px;
+}
+.audience-list li::before{
+  content:"";flex:0 0 auto;width:5px;height:5px;background:var(--secondary);
+  border-radius:50%;transform:translateY(-2px);
+}
+.audience-tags{
+  display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);align-items:center;
+  padding-top:var(--s-5);border-top:1px solid var(--line-soft);
+}
+.audience-tags span{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);
+}
+.audience-tags i{font-style:normal;color:var(--line);}
+
+/* 0.4 — Content philosophy (the single dark moment) */
+.philosophy{
+  background:var(--primary);color:var(--on-dark);border-top:none;
+  position:relative;overflow:hidden;
+}
+.philosophy::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 88% 12%,rgba(38,83,241,.42) 0%,rgba(13,21,64,0) 62%);
+  pointer-events:none;
+}
+.philosophy .wrap{position:relative;}
+.philosophy-inner{max-width:820px;}
+.philosophy h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;color:#fff;margin-bottom:var(--s-5);}
+.philosophy p{color:var(--on-dark-muted);font-size:17.5px;max-width:700px;}
+.philosophy p + p{margin-top:var(--s-4);}
+.philosophy .divider{
+  width:56px;height:2px;margin:var(--s-6) 0 0;
+  background:linear-gradient(90deg,var(--secondary),var(--accent));
+}
+
+/* 0.5 — Member access */
+.member-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-8);align-items:start;}
+.member-copy h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:var(--s-4);}
+.member-copy p{color:var(--muted);font-size:16.5px;margin-bottom:var(--s-6);}
+.member-cta{display:flex;flex-wrap:wrap;gap:var(--s-3);}
+.member-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:var(--s-6);box-shadow:var(--shadow);
+}
+.member-panel h3{
+  font-family:var(--font-mono);font-weight:500;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);
+  padding-bottom:var(--s-3);border-bottom:1px solid var(--line-soft);margin-bottom:var(--s-4);
+}
+.member-panel ul{list-style:none;margin:0;padding:0;}
+.member-panel li{
+  padding:12px 0;border-bottom:1px solid var(--line-soft);color:var(--text-2);font-size:15.5px;
+  display:flex;gap:var(--s-3);align-items:baseline;
+}
+.member-panel li:last-child{border-bottom:none;}
+.member-panel li::before{
+  content:"—";font-family:var(--font-mono);color:var(--secondary);font-size:13px;flex:0 0 auto;
+}
+.member-note{
+  margin-top:var(--s-4);font-size:13px;color:var(--faint);line-height:1.6;
+}
+
+/* 0.6 — Closing */
+.closing{text-align:center;padding:var(--s-9) 0;}
+.closing h2{
+  font-size:clamp(26px,3.4vw,40px);font-weight:700;max-width:840px;margin:0 auto var(--s-5);
+}
+.closing p{color:var(--muted);max-width:560px;margin:0 auto var(--s-6);font-size:16.5px;}
+.closing .btns{display:flex;flex-wrap:wrap;gap:var(--s-3);justify-content:center;}
+.closing .rule{
+  width:64px;height:2px;margin:var(--s-7) auto 0;
+  background:linear-gradient(90deg,var(--primary),var(--secondary) 60%,var(--accent));
+}
+
+/* ============================================================
+   6. FOOTER
+   ============================================================ */
+.site-footer{background:var(--surface);border-top:1px solid var(--line);padding:var(--s-7) 0 var(--s-5);}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-6);
+  flex-wrap:wrap;padding-bottom:var(--s-5);border-bottom:1px solid var(--line-soft);
+}
+.footer-brand .brand-name{font-size:17px;}
+.footer-brand p{margin-top:var(--s-2);color:var(--muted);font-size:14.5px;}
+.footer-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);}
+.footer-links a,.footer-links button{
+  font-size:14px;color:var(--text-2);background:none;border:none;padding:0;cursor:pointer;
+  font-family:var(--font-body);
+  transition:color .18s var(--ease);
+}
+.footer-links a:hover,.footer-links button:hover{color:var(--secondary);}
+.footer-bottom{
+  padding-top:var(--s-4);display:flex;justify-content:space-between;gap:var(--s-4);
+  flex-wrap:wrap;font-size:13px;color:var(--faint);
+}
+.footer-bottom .mono{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;}
+
+/* ============================================================
+   7. LOGIN MODAL
+   ============================================================ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(13,21,64,.55);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:var(--s-5);
+  opacity:0;transition:opacity .2s var(--ease);
+}
+.modal-overlay[hidden]{display:none;}
+.modal-overlay.is-open{opacity:1;}
+.modal{
+  width:100%;max-width:440px;max-height:92vh;overflow-y:auto;
+  background:var(--surface);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lift);
+  transform:translateY(10px);opacity:0;
+  transition:transform .24s var(--ease),opacity .24s var(--ease);
+}
+.modal-overlay.is-open .modal{transform:translateY(0);opacity:1;}
+.modal__strip{
+  height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  background:linear-gradient(90deg,var(--primary) 0%,var(--secondary) 62%,var(--accent) 100%);
+}
+.modal__head{
+  padding:var(--s-6) var(--s-6) var(--s-4);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4);
+}
+.modal__head h2{font-size:23px;font-weight:700;margin-bottom:6px;}
+.modal__head p{color:var(--muted);font-size:14.5px;line-height:1.55;}
+.modal__close{
+  flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);background:transparent;
+  border-radius:var(--radius);cursor:pointer;color:var(--muted);font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .18s var(--ease),color .18s var(--ease);
+}
+.modal__close:hover{border-color:var(--secondary);color:var(--secondary);}
+.modal__body{padding:0 var(--s-6) var(--s-6);}
+
+.field{margin-bottom:var(--s-4);}
+.field label{
+  display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:6px;
+}
+.input{
+  width:100%;padding:12px 14px;font-family:var(--font-body);font-size:15px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  transition:border-color .18s var(--ease),background .18s var(--ease);
+}
+.input:focus{background:#fff;border-color:var(--secondary);outline:none;box-shadow:0 0 0 3px rgba(38,83,241,.12);}
+.input[aria-invalid="true"]{border-color:var(--error);background:var(--error-bg);}
+.input-wrap{position:relative;}
+.input-wrap .input{padding-right:64px;}
+.toggle-pw{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:transparent;border:none;cursor:pointer;padding:6px 8px;border-radius:2px;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);
+}
+.toggle-pw:hover{color:var(--secondary);}
+.field-error{
+  display:none;margin-top:6px;font-size:13px;color:var(--error);
+  align-items:center;gap:6px;
+}
+.field-error::before{content:"!";font-family:var(--font-mono);font-weight:500;}
+.field-error.is-shown{display:flex;}
+
+.field-row{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);
+  margin:var(--s-5) 0;flex-wrap:wrap;
+}
+.checkbox{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2);cursor:pointer;}
+.checkbox input{width:16px;height:16px;accent-color:var(--secondary);cursor:pointer;}
+.link-sm{font-size:14px;color:var(--secondary);}
+.link-sm:hover{text-decoration:underline;}
+
+.form-status{
+  display:none;margin-bottom:var(--s-4);padding:12px 14px;border-radius:var(--radius);
+  font-size:14px;line-height:1.55;border:1px solid transparent;
+}
+.form-status.is-shown{display:block;}
+.form-status.notice{background:var(--warning-bg);border-color:#EBD9AE;color:#7A5310;}
+.form-status.error{background:var(--error-bg);border-color:#F1CFCC;color:#8E271E;}
+.form-status.success{background:var(--success-bg);border-color:#BFE3CE;color:#1E6B42;}
+.form-status strong{font-weight:600;}
+
+.btn[data-loading="true"]{pointer-events:none;opacity:.75;}
+.spinner{
+  width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  border-radius:50%;animation:spin .7s linear infinite;display:none;
+}
+.btn[data-loading="true"] .spinner{display:block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.modal__alt{
+  margin-top:var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--line-soft);
+  text-align:center;
+}
+.modal__alt p{font-size:14px;color:var(--muted);margin-top:var(--s-3);}
+.privacy-note{
+  margin-top:var(--s-4);padding:12px 14px;background:var(--bg);border:1px solid var(--line-soft);
+  border-radius:var(--radius);font-size:12.5px;line-height:1.6;color:var(--muted);
+}
+.privacy-note strong{color:var(--text-2);font-weight:600;}
+
+body.is-locked{overflow:hidden;}
+
+/* ============================================================
+   8. DEV-PREVIEW MEMBER VIEW (hidden unless CONFIG.devPreviewMemberView)
+   ============================================================ */
+#member-view[hidden]{display:none;}
+.member-view{
+  position:fixed;inset:0;z-index:120;background:var(--bg);overflow-y:auto;padding:var(--s-6) 0;
+}
+.dev-flag{
+  background:var(--warning-bg);border:1px solid #EBD9AE;color:#7A5310;
+  padding:10px 14px;border-radius:var(--radius);font-size:13px;margin-bottom:var(--s-6);
+  font-family:var(--font-mono);letter-spacing:.04em;
+}
+.member-view h1{font-size:32px;margin-bottom:var(--s-3);}
+.member-view > .wrap > p{color:var(--muted);max-width:var(--readw);margin-bottom:var(--s-6);}
+.member-nav{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-3);max-width:900px;}
+.member-nav li{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--s-4);font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--text-2);
+}
+
+/* ============================================================
+   9. MOTION / REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.reveal.is-visible{opacity:1;transform:none;}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .reveal{opacity:1;transform:none;}
+  .btn:hover,.questions li:hover{transform:none;}
+}
+
+/* No-JS fallback: reveals must never hide content */
+.no-js .reveal{opacity:1;transform:none;}
+.no-js .nav-toggle{display:none !important;}
+
+/* ============================================================
+   10. RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .hero-grid,.idea-grid,.member-grid{grid-template-columns:1fr;gap:var(--s-7);}
+  .explore{grid-template-columns:1fr;}
+  .questions li:nth-child(even){padding-left:0;}
+  .hero{padding:var(--s-8) 0 var(--s-7);}
+  .section{padding:var(--s-8) 0;}
+  .nav-links,.nav-actions{display:none;}
+  .nav-toggle{display:flex;}
+  .audience{padding:var(--s-6) var(--s-5);}
+}
+@media (max-width:560px){
+  body{font-size:15.5px;}
+  .wrap{padding:0 var(--s-4);}
+  .nav{height:64px;}
+  .brand img{width:34px;height:34px;}
+  .hero-cta .btn,.member-cta .btn,.closing .btns .btn{width:100%;}
+  .hero-cta,.member-cta,.closing .btns{flex-direction:column;align-items:stretch;}
+  .modal__head,.modal__body{padding-left:var(--s-4);padding-right:var(--s-4);}
+  .footer-top{flex-direction:column;}
+}
+</style>
 </head>
 
-<body>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
 
-    <div class="login-container">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="idstrip" aria-hidden="true"></div>
 
-        <div class="login-card">
+<!-- ============================================================
+     HEADER / NAVIGATION
+     ============================================================ -->
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Note Zero — home">
+        <!-- LOGO
+             The Note Zero mark, inlined as a data URI so the page renders correctly
+             on its own, with no missing-file risk. To serve it as a normal asset
+             instead, replace the whole src value with: src="note-zero-logo.png"
+             (that file ships alongside this one). The mark is square (1:1) — keep
+             width and height equal or it will distort. Both attributes are set to
+             reserve the box and prevent layout shift. -->
+        <img src="data:image/png;base64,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"
+             width="40" height="40" alt="Note Zero">
+        <span class="brand-name">Note Zero<span>Before Note 1</span></span>
+      </a>
 
-            <h1>Lease Portfolio</h1>
+      <ul class="nav-links">
+        <li><a href="#idea">About</a></li>
+        <li><a href="#explore">What We Explore</a></li>
+        <li><a href="#audience">Who It Is For</a></li>
+        <li><a href="#member">Join Note Zero</a></li>
+      </ul>
 
-            <p class="subtitle">
-                Sign in to continue
-            </p>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Member Login </a>
+        <a class="btn btn-primary" href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">Join Note Zero</a>
+      </div>
 
-            <div class="form-group">
+      <button type="button" class="nav-toggle" id="nav-toggle"
+              aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
 
-                <label>Email</label>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="wrap">
+      <ul>
+        <li><a href="#idea">About</a></li>
+        <li><a href="#explore">What We Explore</a></li>
+        <li><a href="#audience">Who It Is For</a></li>
+        <li><a href="#member">Join Note Zero</a></li>
+      </ul>
+      <a class="btn btn-primary" href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">Join Note Zero</a>
+      <a href="login.html" class="btn btn-outline">Member Login </a>
+    </div>
+  </div>
+</header>
 
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email">
+<main id="main">
+  <span id="top"></span>
 
-            </div>
+  <!-- ============================================================
+       HERO — the thesis, stated typographically
+       ============================================================ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-rule" aria-hidden="true"></div>
+          <h1>Before Note 1,<br>there is <em>Note Zero</em>.</h1>
+          <p class="hero-lead">
+            Financial statements begin long before the first note is drafted. They begin with the
+            decisions, judgements and assumptions that determine whether the reporting is technically
+            correct, commercially meaningful and capable of surviving review.
+          </p>
+          <p class="hero-line">Note Zero examines the thinking behind financial reporting.</p>
 
-            <div class="form-group">
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">
+              Join the Note Zero Community
+            </a>
+            <a class="btn btn-outline" href="#idea">Explore the idea</a>
+          </div>
 
-                <label>Password</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password">
-
-            </div>
-
-            <button id="loginBtn">
-
-                Login
-
-            </button>
-
-            <p id="message"></p>
-
-            <div class="footer-links">
-
-                <a href="#">Forgot Password?</a>
-
-            </div>
-
+          <p class="hero-login-wrap">
+            <a href="login.html" class="hero-login"> Already a member? Log in</a>
+          </p>
         </div>
 
+        <!-- Signature device: a notes index that opens one line earlier than usual -->
+        <aside class="notes-index reveal" aria-label="Illustration of a notes index beginning at Note Zero">
+          <p class="notes-index__label">Notes to the financial statements</p>
+
+          <div class="note-zero-row">
+            <span class="n">Note 0 — not printed</span>
+            <span class="t">The treatment chosen. The judgement applied. The assumption relied upon. The disclosure left out.</span>
+          </div>
+
+          <div class="note-row"><span class="n">Note 1</span><span>Material accounting policies</span></div>
+          <div class="note-row"><span class="n">Note 2</span><span>Property, plant and equipment</span></div>
+          <div class="note-row"><span class="n">Note 3</span><span>Leases</span></div>
+          <div class="note-row"><span class="n">Note 4</span><span>Financial instruments</span></div>
+          <div class="note-row"><span class="n">Note 5</span><span>Revenue from contracts</span></div>
+
+          <p class="notes-index__foot">Everything above Note 1 is decided first — and disclosed last.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       0.1 — THE IDEA
+       ============================================================ -->
+  <section class="section" id="idea" aria-labelledby="idea-h">
+    <div class="wrap">
+      <div class="idea-grid">
+        <div class="idea-statement reveal">
+          <span class="ref">0.1 — The idea</span>
+          <h2 id="idea-h">A financial statement begins at Note 1. Financial reporting begins earlier.</h2>
+          <p class="lede">By the time a note is written, the difficult part is already over.</p>
+          <p class="body">
+            The treatment has been selected. The estimate has been made. A position has been taken on
+            substance, and someone has decided what the reader needs to know. The note simply records
+            the outcome.
+          </p>
+          <p class="close">The reasoning that produced it is Note Zero.</p>
+        </div>
+
+        <ol class="questions reveal" aria-label="The questions that precede the notes">
+          <li>What is the economic substance of the transaction?</li>
+          <li>What does the standard actually require — and why?</li>
+          <li>Where does judgement genuinely begin?</li>
+          <li>Is the assumption supportable, or merely convenient?</li>
+          <li>Will the position survive audit and regulatory review?</li>
+          <li>Does the disclosure tell the complete story?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       0.2 — WHAT NOTE ZERO EXPLORES
+       ============================================================ -->
+  <section class="section" id="explore" aria-labelledby="explore-h">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="ref">0.2 — What we explore</span>
+        <h2 id="explore-h">Six lines of enquiry.</h2>
+        <p>Each one sits between the requirement and the reported number.</p>
+      </div>
+
+      <div class="explore">
+        <article class="explore-item reveal">
+          <span class="idx" aria-hidden="true">01</span>
+          <div>
+            <h3>The story behind the standard</h3>
+            <p>Why a requirement exists, what failure it was written to prevent, and what it quietly assumes about the preparer.</p>
+          </div>
+        </article>
+
+        <article class="explore-item reveal">
+          <span class="idx" aria-hidden="true">02</span>
+          <div>
+            <h3>Judgement before accounting</h3>
+            <p>The estimates, assumptions and elections that shape a number long before it is measured.</p>
+          </div>
+        </article>
+
+        <article class="explore-item reveal">
+          <span class="idx" aria-hidden="true">03</span>
+          <div>
+            <h3>Disclosure beyond compliance</h3>
+            <p>What a set of financial statements communicates once the minimum requirement has been met — and what it fails to.</p>
+          </div>
+        </article>
+
+        <article class="explore-item reveal">
+          <span class="idx" aria-hidden="true">04</span>
+          <div>
+            <h3>Management, auditor, regulator</h3>
+            <p>The same issue, read from three positions with different incentives, different evidence and different consequences.</p>
+          </div>
+        </article>
+
+        <article class="explore-item reveal">
+          <span class="idx" aria-hidden="true">05</span>
+          <div>
+            <h3>Reporting traps</h3>
+            <p>Where technically capable professionals still arrive at an incomplete, unsupported or indefensible conclusion.</p>
+          </div>
+        </article>
+
+        <article class="explore-item reveal">
+          <span class="idx" aria-hidden="true">06</span>
+          <div>
+            <h3>Audit-ready thinking</h3>
+            <p>How to build a position that is reasoned, documented and able to withstand a question asked eighteen months later.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       0.3 — WHO IT IS FOR
+       ============================================================ -->
+  <section class="section" id="audience" aria-labelledby="audience-h">
+    <div class="wrap">
+      <div class="audience reveal">
+        <span class="ref">0.3 — Who it is for</span>
+        <h2 id="audience-h">Note Zero is for professionals who do not stop at the paragraph number.</h2>
+        <p class="body">
+          Reading the requirement is the easy part. The work begins when it has to be applied to a
+          transaction that does not resemble the illustrative example.
+        </p>
+
+        <ul class="audience-list">
+          <li>Why the requirement exists at all</li>
+          <li>How it behaves in a real transaction</li>
+          <li>Where judgement genuinely begins</li>
+          <li>What could reasonably be challenged</li>
+          <li>How the conclusion should be documented</li>
+          <li>How it will be explained to someone who disagrees</li>
+        </ul>
+
+        <div class="audience-tags">
+          <span>CFOs</span><i aria-hidden="true">·</i>
+          <span>Finance Leaders</span><i aria-hidden="true">·</i>
+          <span>Controllers</span><i aria-hidden="true">·</i>
+          <span>Auditors</span><i aria-hidden="true">·</i>
+          <span>Chartered Accountants</span><i aria-hidden="true">·</i>
+          <span>Financial Reporting Professionals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       0.4 — CONTENT PHILOSOPHY (the single dark moment)
+       ============================================================ -->
+  <section class="section philosophy" aria-labelledby="philosophy-h">
+    <div class="wrap">
+      <div class="philosophy-inner reveal">
+        <span class="ref ref--dark">0.4 — Content philosophy</span>
+        <h2 id="philosophy-h">Not another summary of the standard.</h2>
+        <p>
+          Reproducing the requirement helps no one. It is already available, and it has already been read.
+        </p>
+        <p>
+          Note Zero connects the technical guidance to the things that actually decide the outcome:
+          commercial reality, management judgement, audit scrutiny, and the story the financial
+          statements end up telling — whether or not anyone intended to tell it.
+        </p>
+        <div class="divider" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       0.5 — MEMBER ACCESS
+       ============================================================ -->
+  <section class="section" id="member" aria-labelledby="member-h">
+    <div class="wrap">
+      <div class="member-grid">
+        <div class="member-copy reveal">
+          <span class="ref">0.5 — Member access</span>
+          <h2 id="member-h">A focused space for serious financial reporting professionals.</h2>
+          <p>
+            Member access is being built now. It is designed to hold considered technical positions,
+            practical interpretations, reporting observations and case-based discussion drawn from real
+            financial reporting decisions — not a course, and not a content feed.
+          </p>
+          <div class="member-cta">
+            <a class="btn btn-primary" href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">Join Note Zero</a>
+            <a href="login.html" class="btn btn-outline">Member Login</a>
+          </div>
+        </div>
+
+        <div class="member-panel reveal">
+          <h3>Member access is designed to include</h3>
+          <ul>
+            <li>Curated technical positions on Ind AS and financial reporting</li>
+            <li>Practical interpretations, written for application rather than recital</li>
+            <li>Reporting and disclosure observations from live financial statements</li>
+            <li>Selected case-based discussion</li>
+            <li>Downloadable professional resources</li>
+            <li>Members-only notes and updates</li>
+          </ul>
+          <p class="member-note">
+            Nothing here is available yet. Access opens as each element is completed — members are told
+            when, and nothing is announced before it exists.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       0.6 — CLOSING
+       ============================================================ -->
+  <section class="section closing" aria-labelledby="closing-h">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="ref">0.6</span>
+        <h2 id="closing-h">Because the quality of a financial statement is decided before Note 1.</h2>
+        <p>Everything after that is drafting.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">Join Note Zero</a>
+          <a href="login.html" class="btn btn-outline">Member Login </a>
+        </div>
+        <div class="rule" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-name">Note Zero<span>The thinking before financial reporting</span></span>
+        <p>Before Note 1, there is Note Zero.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="login.html" class="btn btn-outline">Member Login </a></li>
+        <li><a href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">Join Community</a></li>
+        <li><a href="YOUR_LINKEDIN_LINK" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="YOUR_PRIVACY_POLICY_LINK">Privacy Policy</a></li>
+        <li><a href="YOUR_TERMS_LINK">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Note Zero. All rights reserved.</span>
+      <span class="mono">EVOLVED FROM AUDITEDGE FR</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     LOGIN MODAL
+     Front end only. No authentication is performed here — see
+     authenticateMember() in the script below.
+     ============================================================ -->
+<div class="modal-overlay" id="login-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true"
+       aria-labelledby="login-title" aria-describedby="login-desc" id="login-modal">
+    <div class="modal__strip" aria-hidden="true"></div>
+
+    <div class="modal__head">
+      <div>
+        <h2 id="login-title">Welcome back to Note Zero</h2>
+        <p id="login-desc">Access your member resources and financial reporting notes.</p>
+      </div>
+      <button type="button" class="modal__close" id="login-close" aria-label="Close login">✕</button>
     </div>
 
-</body>
+    <div class="modal__body">
+      <!-- Status region: announced to screen readers, never colour-only -->
+      <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
 
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input class="input" type="email" id="login-email" name="email"
+                 autocomplete="email" required
+                 aria-describedby="email-error" aria-invalid="false">
+          <p class="field-error" id="email-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <input class="input" type="password" id="login-password" name="password"
+                   autocomplete="current-password" required
+                   aria-describedby="password-error" aria-invalid="false">
+            <button type="button" class="toggle-pw" id="toggle-pw"
+                    aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <p class="field-error" id="password-error"></p>
+        </div>
+
+        <div class="field-row">
+          <label class="checkbox" for="remember">
+            <input type="checkbox" id="remember" name="remember">
+            Remember me
+          </label>
+          <a class="link-sm" href="YOUR_PASSWORD_RESET_LINK">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="login-submit-text">Log in</span>
+        </button>
+      </form>
+
+      <div class="modal__alt">
+        <a class="btn btn-outline btn-block" href="YOUR_MEMBER_ACCESS_LINK">Request member access</a>
+        <p>
+          Not yet a member?
+          <a class="link-sm" href="YOUR_WHATSAPP_COMMUNITY_LINK" target="_blank" rel="noopener">Join the Note Zero community.</a>
+        </p>
+      </div>
+
+      <p class="privacy-note">
+        <strong>Privacy.</strong> Your login details should only ever be processed through the secure
+        authentication service connected to this site. Authentication is not yet connected — nothing you
+        type here is stored or transmitted.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     OPTIONAL MEMBER VIEW — DEVELOPMENT PREVIEW ONLY
+     Hidden unless CONFIG.devPreviewMemberView === true.
+     This is a layout placeholder. It is NOT an authenticated state
+     and must never be shown to a real visitor without a verified
+     response from a real authentication backend.
+     ============================================================ -->
+<div class="member-view" id="member-view" hidden>
+  <div class="wrap">
+    <p class="dev-flag">DEVELOPMENT PREVIEW — NOT AN AUTHENTICATED SESSION</p>
+    <h1>Welcome to Note Zero</h1>
+    <p>Your member resources and selected financial reporting notes will appear here.</p>
+    <ul class="member-nav">
+      <li>Latest Notes</li>
+      <li>Technical Resources</li>
+      <li>Reporting Observations</li>
+      <li>Downloads</li>
+      <li>Account</li>
+      <li>Log out</li>
+    </ul>
+  </div>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:32px 24px;">
+    <div class="privacy-note">
+      <strong>JavaScript is disabled.</strong> The full page content above is readable, and every link
+      works. Member login requires JavaScript — please
+      <a href="YOUR_MEMBER_ACCESS_LINK">request member access</a> or
+      <a href="YOUR_WHATSAPP_COMMUNITY_LINK">join the community</a> instead.
+    </div>
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   CONFIGURATION — replace these values before going live
+   ============================================================ */
+const CONFIG = {
+  /* Real authentication endpoint. While this remains the placeholder
+     string, the form will NOT attempt a login and will show a neutral
+     "being prepared" notice instead. */
+  authEndpoint: 'YOUR_AUTH_API_ENDPOINT',
+
+  whatsappCommunity: 'YOUR_WHATSAPP_COMMUNITY_LINK',
+  memberAccessRequest: 'YOUR_MEMBER_ACCESS_LINK',
+  passwordReset: 'YOUR_PASSWORD_RESET_LINK',
+  linkedIn: 'YOUR_LINKEDIN_LINK',
+
+  /* Layout preview only. NEVER set this to true in production —
+     it renders the member view without any authentication. */
+  devPreviewMemberView: false
+};
+
+/* ============================================================
+   AUTHENTICATION INTEGRATION POINT
+   ------------------------------------------------------------
+   This is the ONLY place authentication should be wired in.
+
+   A static HTML file cannot authenticate anyone. Passwords must be
+   verified server-side, over HTTPS, by a real service — Supabase,
+   Firebase Auth, Auth0, Clerk, or your own backend. Replace the body
+   of this function with that call, keep the returned shape, and the
+   rest of the UI will work unchanged.
+
+   Deliberately NOT done anywhere in this file:
+     · no hardcoded emails, passwords, tokens or API keys
+     · no simulated "successful" login
+     · no password written to localStorage, sessionStorage or cookies
+     · no persistence of credentials beyond this function's lifetime
+
+   Expected return: { ok: true } | { ok: false, message: '…' }
+   ============================================================ */
+async function authenticateMember(email, password, remember) {
+  // Guard: authentication has not been connected yet.
+  if (!CONFIG.authEndpoint || CONFIG.authEndpoint === 'YOUR_AUTH_API_ENDPOINT') {
+    return {
+      ok: false,
+      pending: true,
+      message: 'Member login is being prepared. Please request access or join the community for updates.'
+    };
+  }
+
+  /* --- REPLACE FROM HERE WHEN A BACKEND EXISTS -----------------
+     Example shape only. The server sets a secure, HttpOnly session
+     cookie; the browser never handles a token directly.
+
+     const res = await fetch(CONFIG.authEndpoint, {
+       method: 'POST',
+       headers: { 'Content-Type': 'application/json' },
+       credentials: 'include',
+       body: JSON.stringify({ email, password, remember })
+     });
+     if (!res.ok) {
+       return { ok: false, message: 'Those details were not recognised. Please check and try again.' };
+     }
+     return { ok: true };
+     ------------------------------------------------ TO HERE --- */
+
+  return { ok: false, message: 'Authentication service is not responding. Please try again shortly.' };
+}
+
+/* ============================================================
+   HEADER STATE
+   ============================================================ */
+const header = document.getElementById('site-header');
+const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 8);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ============================================================
+   MOBILE NAVIGATION
+   ============================================================ */
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') === 'true';
+  navToggle.setAttribute('aria-expanded', String(!open));
+  navToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+  mobileMenu.classList.toggle('is-open', !open);
+});
+
+// Close the menu after any in-page link is followed.
+mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', closeMobileMenu);
+});
+function closeMobileMenu() {
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', 'Open menu');
+  mobileMenu.classList.remove('is-open');
+}
+
+/* ============================================================
+   LOGIN MODAL — open, close, focus trap, Escape
+   ============================================================ */
+const overlay   = document.getElementById('login-overlay');
+const modal     = document.getElementById('login-modal');
+const closeBtn  = document.getElementById('login-close');
+const form      = document.getElementById('login-form');
+const emailIn   = document.getElementById('login-email');
+const passIn    = document.getElementById('login-password');
+const emailErr  = document.getElementById('email-error');
+const passErr   = document.getElementById('password-error');
+const statusBox = document.getElementById('form-status');
+const submitBtn = document.getElementById('login-submit');
+const submitTxt = document.getElementById('login-submit-text');
+const pwToggle  = document.getElementById('toggle-pw');
+
+let lastTrigger = null;
+let submitting  = false;
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+document.querySelectorAll('[data-login-trigger]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    lastTrigger = btn;          // focus returns here on close
+    closeMobileMenu();
+    openLogin();
+  });
+});
+
+function openLogin() {
+  overlay.hidden = false;
+  document.body.classList.add('is-locked');
+  requestAnimationFrame(() => overlay.classList.add('is-open'));
+  setTimeout(() => emailIn.focus(), 60);
+  document.addEventListener('keydown', onModalKeydown);
+}
+
+function closeLogin() {
+  overlay.classList.remove('is-open');
+  document.body.classList.remove('is-locked');
+  document.removeEventListener('keydown', onModalKeydown);
+  setTimeout(() => {
+    overlay.hidden = true;
+    resetForm();
+    if (lastTrigger) lastTrigger.focus();   // return focus to the trigger
+  }, 200);
+}
+
+function onModalKeydown(e) {
+  if (e.key === 'Escape') { closeLogin(); return; }
+  if (e.key !== 'Tab') return;
+
+  // Focus trap
+  const items = [...modal.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+closeBtn.addEventListener('click', closeLogin);
+overlay.addEventListener('mousedown', e => { if (e.target === overlay) closeLogin(); });
+
+/* ============================================================
+   PASSWORD VISIBILITY TOGGLE
+   ============================================================ */
+pwToggle.addEventListener('click', () => {
+  const shown = passIn.type === 'text';
+  passIn.type = shown ? 'password' : 'text';
+  pwToggle.textContent = shown ? 'Show' : 'Hide';
+  pwToggle.setAttribute('aria-label', shown ? 'Show password' : 'Hide password');
+  pwToggle.setAttribute('aria-pressed', String(!shown));
+});
+
+/* ============================================================
+   VALIDATION + SUBMISSION
+   ============================================================ */
+function setFieldError(input, errorEl, message) {
+  const invalid = Boolean(message);
+  input.setAttribute('aria-invalid', String(invalid));
+  errorEl.textContent = message || '';
+  errorEl.classList.toggle('is-shown', invalid);
+  return !invalid;
+}
+
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = 'form-status is-shown ' + type;
+}
+
+function clearStatus() {
+  statusBox.textContent = '';
+  statusBox.className = 'form-status';
+}
+
+function resetForm() {
+  form.reset();
+  clearStatus();
+  setFieldError(emailIn, emailErr, '');
+  setFieldError(passIn, passErr, '');
+  passIn.type = 'password';
+  pwToggle.textContent = 'Show';
+  pwToggle.setAttribute('aria-pressed', 'false');
+  setLoading(false);
+}
+
+function setLoading(on) {
+  submitting = on;
+  submitBtn.dataset.loading = String(on);
+  submitBtn.disabled = on;
+  submitTxt.textContent = on ? 'Checking…' : 'Log in';
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (submitting) return;             // prevents duplicate submission
+  clearStatus();
+
+  const email = emailIn.value.trim();
+  const password = passIn.value;
+  const remember = document.getElementById('remember').checked;
+
+  const emailOk = setFieldError(emailIn, emailErr,
+    !email ? 'Enter your email address.'
+    : !EMAIL_RE.test(email) ? 'Enter a valid email address.'
+    : '');
+
+  const passOk = setFieldError(passIn, passErr,
+    !password ? 'Enter your password.' : '');
+
+  if (!emailOk) { emailIn.focus(); return; }
+  if (!passOk)  { passIn.focus(); return; }
+
+  setLoading(true);
+
+  try {
+    const result = await authenticateMember(email, password, remember);
+
+    if (result.ok) {
+      // A real backend confirmed the session. Redirect to the member area.
+      showStatus('Signed in. Taking you to your member area…', 'success');
+      // window.location.href = '/members';
+    } else {
+      showStatus(result.message, result.pending ? 'notice' : 'error');
+    }
+  } catch (err) {
+    showStatus('Login could not be completed. Please try again shortly.', 'error');
+  } finally {
+    setLoading(false);
+    // The password value is never retained beyond this point.
+    passIn.value = '';
+  }
+});
+
+/* ============================================================
+   SCROLL REVEAL — additive only; content is visible without it
+   ============================================================ */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealables = document.querySelectorAll('.reveal');
+
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  revealables.forEach(el => el.classList.add('is-visible'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealables.forEach(el => io.observe(el));
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Development preview of the member layout — see the warning in CONFIG.
+if (CONFIG.devPreviewMemberView === true) {
+  document.getElementById('member-view').hidden = false;
+}
+</script>
+</body>
 </html>

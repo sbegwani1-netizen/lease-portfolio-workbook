@@ -3,7 +3,7 @@
 // ======================================================
 
 const APP_PAGE = "app.html";
-const LOGIN_PAGE = "index.html";
+const LOGIN_PAGE = "login.html";
 
 /**
  * Runs when the page loads.

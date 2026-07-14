@@ -2,7 +2,7 @@
 // Route Guard
 // ======================================================
 
-const LOGIN_PAGE = "index.html";
+const LOGIN_PAGE = "login.html";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -79,6 +79,7 @@ function initializeUserBar(user) {
 
 }
 
+const LANDING_PAGE = "index.html";
 
 async function logout() {
 
@@ -91,7 +92,7 @@ async function logout() {
 
     await window.supabaseClient.auth.signOut();
 
-    window.location.replace(LOGIN_PAGE);
+    window.location.replace(LANDING_PAGE);
 
 }
 
