@@ -27,10 +27,205 @@ if (CONFIG.openEngineInNewTab) {
   leaseLink.rel = 'noopener';
 }
 
-/* Log out — redirect only; see CONFIG note above */
-document.getElementById('logout').addEventListener('click', () => {
-  window.location.href = CONFIG.logoutRedirect;
+const closeBtn = document.getElementById("login-close");
+
+closeBtn.addEventListener("click", () => {
+
+    const overlay = document.getElementById("login-overlay");
+
+    overlay.classList.remove("is-open");
+
+    setTimeout(() => {
+
+        overlay.hidden = true;
+
+    }, 200);
+
 });
+
+/* ============================================================
+   SHOW / HIDE PASSWORD
+   ============================================================ */
+
+const passwordInput =
+    document.getElementById("login-password");
+
+const togglePassword =
+    document.getElementById("toggle-pw");
+
+togglePassword.addEventListener("click", () => {
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        togglePassword.textContent = "Hide";
+
+    }
+    else {
+
+        passwordInput.type = "password";
+
+        togglePassword.textContent = "Show";
+
+    }
+
+});
+
+const overlay = document.getElementById("login-overlay");
+
+overlay.addEventListener("click", (event) => {
+
+    if (event.target === overlay) {
+
+        overlay.classList.remove("is-open");
+
+        setTimeout(() => {
+
+            overlay.hidden = true;
+
+        }, 200);
+
+    }
+
+});
+
+/* ============================================================
+   FORGOT PASSWORD
+   ============================================================ */
+
+const forgotPassword =
+    document.getElementById("forgotPassword");
+
+forgotPassword.addEventListener("click", async (event) => {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("login-email").value.trim();
+
+    if (!email) {
+
+        const status =
+            document.getElementById("form-status");
+
+        status.textContent =
+            "Please enter your email address first.";
+
+        status.className =
+            "form-status is-shown error";
+
+        document.getElementById("login-email").focus();
+
+        return;
+
+    }
+
+    const result =
+        await resetPassword(email);
+
+    const status =
+        document.getElementById("form-status");
+
+    status.textContent =
+        result.message;
+
+    status.className =
+        "form-status is-shown " +
+        (result.success ? "success" : "error");
+
+});
+
+/* ============================================================
+   LOGIN FORM
+   ============================================================ */
+
+const form = document.getElementById("login-form");
+
+form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const status =
+    document.getElementById("form-status");
+
+    status.textContent = "";
+
+    status.className = "form-status";
+
+    const email =
+        document.getElementById("login-email").value.trim();
+
+    const password =
+        document.getElementById("login-password").value;
+
+    const result =
+        await login(
+            email,
+            password
+        );
+
+    if (result.success) {
+
+        window.location.href = "app.html";
+
+    }
+    else {
+
+    const status =
+        document.getElementById("form-status");
+
+    status.textContent = result.message;
+
+    status.className = "form-status is-shown error";
+
+}
+
+});
+
+/* Log out — redirect only; see CONFIG note above */
+const authButton =
+    document.getElementById("authButton");
+
+async function updateHeader() {
+
+    const {
+
+        data: { session }
+
+    } = await window.supabaseClient.auth.getSession();
+
+    if (session) {
+
+        authButton.textContent = "Log Out";
+
+        authButton.onclick = async () => {
+
+            await logout();
+
+        };
+
+    }
+    else {
+
+        authButton.textContent = "Log In";
+
+        authButton.onclick = () => {
+
+            const overlay =
+                document.getElementById("login-overlay");
+
+            overlay.hidden = false;
+
+            overlay.classList.add("is-open");
+
+        };
+
+    }
+
+}
+
+updateHeader();
 
 /* Dev notice */
 if (CONFIG.showDevNotice === true) {
@@ -69,8 +264,12 @@ launchButton.addEventListener("click", async (e) => {
 
     } else {
 
-        window.location.href = "index.html?login=true";
+    const overlay = document.getElementById("login-overlay");
 
-    }
+    overlay.hidden = false;
+
+    overlay.classList.add("is-open");
+
+}
 
 });

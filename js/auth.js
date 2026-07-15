@@ -197,7 +197,7 @@ async function resetPassword(email) {
                 {
 
                     redirectTo:
-                        window.location.origin
+                        "https://notezero.in/"
 
                 }
 

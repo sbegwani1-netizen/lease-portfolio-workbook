@@ -245,3 +245,20 @@ p{margin:0;}
   .nav-actions .btn-outline{display:none;}
   .footer-in{flex-direction:column;align-items:flex-start;}
 }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #2d6cdf; /* Or your existing accent color */
+}
