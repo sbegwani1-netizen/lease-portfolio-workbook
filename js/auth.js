@@ -6,7 +6,7 @@
 console.log("✅ auth.js loaded");
 
 const APP_PAGE = "app.html";
-const LANDING_PAGE = "index.html";
+const LANDING_PAGE = "/";
 
 /**
  * Login using email and password.
@@ -255,7 +255,7 @@ document.addEventListener(
 
         const isLandingPage =
 
-            window.location.pathname.endsWith("index.html") ||
+            window.location.pathname.endsWith("/") ||
 
             window.location.pathname === "/" ||
 
