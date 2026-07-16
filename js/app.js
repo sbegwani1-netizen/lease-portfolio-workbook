@@ -2592,7 +2592,7 @@ function attachGlobalListeners(){
       reopenPeriod(btn.dataset.id, reason.trim());
       saveState(); render();
     }
-    else if(a==='backup-json'){ backupJSON(); }
+    else if(a==='export-portfolio'){ backupJSON(); }
     else if(a==='preset-period'){
       const today=new Date(STATE.reportEnd||new Date()); const p=btn.dataset.preset; let ps,pe;
       if(p==='month'){ ps=new Date(today.getFullYear(),today.getMonth(),1); pe=new Date(today.getFullYear(),today.getMonth()+1,0); }
@@ -2641,6 +2641,7 @@ function attachGlobalListeners(){
     if(e.target.id==='slab-import' && e.target.files && e.target.files[0]){ importScheduleSheet(e.target.files[0],'slab'); e.target.value=''; }
     if(e.target.id==='cf-import' && e.target.files && e.target.files[0]){ importScheduleSheet(e.target.files[0],'cf'); e.target.value=''; }
   };
+  
 }
 
 loadState();
