@@ -676,17 +676,26 @@ function applyPayload(p){
   STATE.preparedBy = p.preparedBy||'';
   STATE.entityName = p.entityName||'';
 }
-async function loadState(){
-  let payload = null;
-  if(STORAGE_AVAILABLE){
-    try{ const res = await window.storage.get('lease-portfolio-v1', false);
-      if(res&&res.value) payload = JSON.parse(res.value); }catch(e){}
-  }
-  if(!payload || !(payload.leases||[]).length){
-    try{ const raw = localStorage.getItem('lease-portfolio-v1'); if(raw) payload = JSON.parse(raw); }catch(e){}
-  }
-  if(payload) applyPayload(payload);
-  render();
+async function loadState() {
+
+    const state = await Storage.load();
+
+    STATE.leases = state.leases || [];
+
+    STATE.loaded = true;
+
+    if (STATE.leases.length) {
+        STATE.view = "portfolio";
+    }
+
+    render();
+
+    // Reinitialize the auth bar after rendering
+    const { data } = await window.supabaseClient.auth.getUser();
+
+    if (data.user && window.initializeUserBar) {
+        window.initializeUserBar(data.user);
+    }
 }
 /* Backup / restore — the portfolio must not be hostage to one browser's cache. */
 function backupJSON(){
@@ -714,17 +723,40 @@ function restoreJSON(file){
   };
   rd.readAsText(file);
 }
-async function saveState(){
-  const payload = JSON.stringify({leases:STATE.leases, auditLog:STATE.auditLog,
-                                  locks:STATE.locks, preparedBy:STATE.preparedBy, entityName:STATE.entityName});
-  let ok=false; const reasons=[];
-  if(STORAGE_AVAILABLE){
-    try{ const r=await window.storage.set('lease-portfolio-v1', payload, false); if(r) ok=true; else reasons.push('artifact store empty'); }
-    catch(e){ reasons.push('artifact store: '+(e&&e.message?e.message:'unavailable')); }
-  } else reasons.push('artifact store not present');
-  if(!ok){ try{ localStorage.setItem('lease-portfolio-v1', payload); ok=true; }catch(e){ reasons.push('browser store blocked'); } }
-  STATE.lastSaveOk=ok; STATE.lastSaveReason=reasons.join(' · ');
-  setSaveStatus(ok);
+async function saveState() {
+
+    try {
+
+        await Storage.save({
+
+            leases: STATE.leases,
+
+            auditLog: STATE.auditLog,
+
+            locks: STATE.locks,
+
+            preparedBy: STATE.preparedBy,
+
+            entityName: STATE.entityName
+
+        });
+
+        STATE.lastSaveOk = true;
+        STATE.lastSaveReason = "";
+
+    }
+
+    catch (err) {
+
+        console.error(err);
+
+        STATE.lastSaveOk = false;
+        STATE.lastSaveReason = err.message || "Unable to save.";
+
+    }
+
+    setSaveStatus(STATE.lastSaveOk);
+
 }
 function setSaveStatus(ok){
   const s=document.getElementById('save-status'); if(!s) return;
@@ -1639,6 +1671,14 @@ function render(){
       </div>
       <div class="topbar-actions">
         <span id="save-status"></span>
+        <button class="ghost-btn" data-action="export-portfolio">Export JSON</button>
+        <label class="ghost-btn" style="cursor:pointer;">Import JSON<input type="file" id="import-input" accept="application/json" style="display:none;"></label>
+        <div id="authBar">
+        <span id="userEmail"></span>
+          <button id="logoutBtn">
+          Logout
+        </button>
+        </div>
       </div>
     </div>
     <div class="layout">
