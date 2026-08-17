@@ -13,10 +13,14 @@ const CONFIG = {
 
 };
 
-// Create the client
-window.supabaseClient = window.supabase.createClient(
-    CONFIG.SUPABASE_URL,
-    CONFIG.SUPABASE_ANON_KEY
+window.supabaseClient = supabase.createClient(
+    CONFIG.supabaseUrl,
+    CONFIG.supabaseKey,
+    {
+        auth: {
+            detectSessionInUrl: false
+        }
+    }
 );
 
 console.log("✅ Supabase initialized");
