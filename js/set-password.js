@@ -109,40 +109,172 @@ async function checkSession() {
 
     }
 
-    const {
-        data,
-        error
-    } =
-        await window.supabaseClient.auth.getSession();
+    try {
 
-    if (error) {
+        /*
+         * Supabase invitation links contain the session
+         * tokens in the URL hash:
+         *
+         * #access_token=...
+         * #refresh_token=...
+         * #type=invite
+         */
+
+        const hash =
+            new URLSearchParams(
+                window.location.hash.substring(1)
+            );
+
+        const accessToken =
+            hash.get("access_token");
+
+        const refreshToken =
+            hash.get("refresh_token");
+
+        const type =
+            hash.get("type");
+
+
+        /*
+         * If this is an invitation link, create the
+         * Supabase session manually.
+         */
+
+        if (
+            type === "invite" &&
+            accessToken &&
+            refreshToken
+        ) {
+
+            console.log(
+                "Supabase invitation detected. Creating session..."
+            );
+
+            const {
+                data,
+                error
+            } =
+                await window.supabaseClient.auth.setSession({
+
+                    access_token: accessToken,
+
+                    refresh_token: refreshToken
+
+                });
+
+
+            if (error) {
+
+                console.error(
+                    "Invitation session error:",
+                    error
+                );
+
+                showStatus(
+                    "This invitation is invalid or has expired. Please request a new invitation.",
+                    "error"
+                );
+
+                return false;
+
+            }
+
+
+            if (!data.session) {
+
+                showStatus(
+                    "Unable to create your Note Zero session. Please request a new invitation.",
+                    "error"
+                );
+
+                return false;
+
+            }
+
+
+            /*
+             * The session is now stored by Supabase.
+             *
+             * Remove the sensitive tokens from the
+             * browser address bar.
+             */
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+
+
+            console.log(
+                "Invitation session created successfully."
+            );
+
+            return true;
+
+        }
+
+
+        /*
+         * No invitation tokens in the URL.
+         * Check whether an existing session is available.
+         */
+
+        const {
+            data,
+            error
+        } =
+            await window.supabaseClient.auth.getSession();
+
+
+        if (error) {
+
+            console.error(
+                "Session error:",
+                error
+            );
+
+            showStatus(
+                "Unable to verify your Note Zero session.",
+                "error"
+            );
+
+            return false;
+
+        }
+
+
+        if (!data.session) {
+
+            showStatus(
+                "This invitation is invalid or has expired. Please request a new invitation.",
+                "error"
+            );
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+    catch (error) {
 
         console.error(
-            "Session error:",
+            "Session initialization error:",
             error
         );
 
         showStatus(
-            "Unable to verify your invitation.",
+            "Unable to connect to Note Zero.",
             "error"
         );
 
         return false;
 
     }
-
-    if (!data.session) {
-
-        showStatus(
-            "This invitation is invalid or has expired. Please request a new invitation.",
-            "error"
-        );
-
-        return false;
-
-    }
-
-    return true;
 
 }
 
