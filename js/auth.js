@@ -148,15 +148,62 @@ async function isLoggedIn() {
 }
 
 
-/**
- * Redirects logged-in users to app.html.
- * Used only on index.html.
- */
 async function redirectIfLoggedIn() {
+
+    /*
+     * Supabase invitation links arrive with:
+     *
+     * #access_token=...
+     * &refresh_token=...
+     * &type=invite
+     *
+     * An invited user must set their password before
+     * entering the Note Zero application.
+     */
+
+    const hash =
+        new URLSearchParams(
+            window.location.hash.substring(1)
+        );
+
+    const invitation =
+        hash.get("type") === "invite";
+
+
+    /* --------------------------------------------------------
+       INVITED USER
+       -------------------------------------------------------- */
+
+    if (invitation) {
+
+        console.log(
+            "Supabase invitation detected."
+        );
+
+        /*
+         * Preserve the Supabase authentication hash.
+         * set-password.js will use the resulting session.
+         */
+
+        window.location.replace(
+            "set-password.html" +
+            window.location.hash
+        );
+
+        return;
+
+    }
+
+
+    /* --------------------------------------------------------
+       NORMAL LOGGED-IN USER
+       -------------------------------------------------------- */
 
     if (await isLoggedIn()) {
 
-        window.location.replace(APP_PAGE);
+        window.location.replace(
+            APP_PAGE
+        );
 
     }
 
