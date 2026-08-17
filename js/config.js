@@ -14,8 +14,8 @@ const CONFIG = {
 };
 
 window.supabaseClient = supabase.createClient(
-    CONFIG.supabaseUrl,
-    CONFIG.supabaseKey,
+    CONFIG.SUPABASE_URL,
+    CONFIG.SUPABASE_ANON_KEY,
     {
         auth: {
             detectSessionInUrl: false
