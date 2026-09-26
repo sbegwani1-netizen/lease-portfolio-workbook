@@ -167,9 +167,17 @@ form.addEventListener("submit", async function (event) {
 
     if (result.success) {
 
+    const engine = sessionStorage.getItem("selected-engine");
+
+    if (engine === "fixed-assets") {
+        sessionStorage.removeItem("selected-engine");
+        window.location.href = "fixed-assest.html";
+    } else {
         window.location.href = "app.html";
+    }
 
     }
+
     else {
 
     const status =
@@ -272,4 +280,25 @@ launchButton.addEventListener("click", async (e) => {
 
 }
 
+});
+
+const fixedAssetsButton = document.getElementById("fixed-assets-launch");
+
+fixedAssetsButton.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const { data: { session } } = await window.supabaseClient.auth.getSession();
+
+    if (session) {
+    window.location.href = "fixed-assest.html";
+    } 
+    
+    else {
+    sessionStorage.setItem("selected-engine", "fixed-assets");
+
+    const overlay = document.getElementById("login-overlay");
+    overlay.hidden = false;
+    overlay.classList.add("is-open");
+    
+    }
 });
