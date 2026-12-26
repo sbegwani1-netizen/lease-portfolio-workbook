@@ -7,6 +7,19 @@
     nav.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => setOpen(false)));
   }
 
+  const drop = document.querySelector(".drop");
+  if (drop) {
+    const button = drop.querySelector(".drop__btn");
+    const show = open => { drop.classList.toggle("open", open); button.setAttribute("aria-expanded", String(open)); };
+    button.addEventListener("click", () => show(window.innerWidth > 899 ? true : !drop.classList.contains("open")));
+    let timer;  // a short delay lets the pointer travel from the button to the panel
+    drop.addEventListener("mouseenter", () => { clearTimeout(timer); if (window.innerWidth > 899) show(true); });
+    drop.addEventListener("mouseleave", () => { if (window.innerWidth > 899) timer = setTimeout(() => show(false), 300); });
+    drop.addEventListener("focusout", e => { if (!drop.contains(e.relatedTarget)) show(false); });
+    document.addEventListener("click", e => { if (!drop.contains(e.target)) show(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") show(false); });
+  }
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 

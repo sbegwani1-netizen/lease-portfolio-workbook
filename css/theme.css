@@ -1,14 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap");
 /* Shared look for the pages that keep their own stylesheet. Load it last. */
 :root{
   --primary:#0C0E14; --secondary:#0C0E14; --bg:#FAFAF7; --surface:#FFFFFF; --surface-tint:#F1F0EB;
   --text:#0C0E14; --text-2:#44464F; --muted:#5F616A; --faint:#73757D; --line:#E3E1DA; --line-soft:#EDEBE5;
   --radius:6px; --radius-lg:12px; --maxw:100%;
-  --font-display:'Newsreader',Georgia,serif;
+  --font-display:'Figtree',sans-serif;
   --navy:#0C0E14; --blue:#0C0E14; --blue-dark:#262A36; --blue-light:#F1F0EB; --ink:#0C0E14; --line-light:#EDEBE5;
   --primary-hover:#262A36; --heading:#0C0E14; --background:#FAFAF7; --border:#E3E1DA;
 }
 body{background:#FAFAF7;}
-h1,h2,h3,.brand-name,.card-header h2,.logo{font-family:'Newsreader',Georgia,serif !important;font-weight:400 !important;letter-spacing:-.015em !important;}
+h1,h2,h3,.brand-name,.card-header h2,.logo{font-family:'Figtree',sans-serif !important;font-weight:400 !important;letter-spacing:-.015em !important;}
 .idstrip{display:none;}
 .brand-name{font-size:21px !important;}
 .btn-primary,.primary-button,#set-password-btn{background:#0C0E14;border-color:#0C0E14;color:#fff;}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 517 517" role="img" aria-label="Note Zero">
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="120" y1="380" x2="440" y2="120">
+      <stop offset="0" stop-color="#0A0E24"/>
+      <stop offset="1" stop-color="#3B74FF"/>
+    </linearGradient>
+    <mask id="slit" maskUnits="userSpaceOnUse" x="0" y="0" width="517" height="517">
+      <rect width="517" height="517" fill="#fff"/>
+      <circle cx="357" cy="258" r="81" fill="#000"/>
+      <path d="M201 197 L283 279" stroke="#000" stroke-width="12"/>
+    </mask>
+  </defs>
+  <path mask="url(#slit)" fill="url(#ink)" d="M8 104H84C100 104 112 110 122 120L206 202C240 142 293 104 354 104C440 104 509 173 509 259S440 414 354 414C313 414 278 398 250 372L72 194V345C72 381 44 409 8 409Z"/>
+</svg>

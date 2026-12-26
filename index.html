@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#FAFAF7">
 <title>Note Zero | The Thinking Before Financial Reporting</title>
 <meta name="description" content="Ind AS accounting engines and the judgements behind financial reporting.">
-<link rel="icon" href="assest/note-zero-favicon.png" type="image/png">
+<link rel="icon" href="assest/note-zero-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="js/site.js" defer></script>
@@ -25,13 +25,40 @@
 <header class="header">
   <div class="wrap">
     <nav class="nav" id="nav" aria-label="Primary">
-      <a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a>
+      <a class="brand" href="/"><img src="assest/note-zero-logo.svg" alt="">Note Zero</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false">Menu</button>
       <div class="links">
-        <a href="engines.html">Engines</a>
+        <div class="drop">
+          <button class="drop__btn" type="button" aria-expanded="false">Products</button>
+          <div class="drop__menu">
+            <div class="mega__col">
+              <span>Available now</span>
+              <a href="engine-lease.html"><b>Lease Accounting Engine</b><small>Ind AS 116</small></a>
+              <a href="engine-fixed-assets.html"><b>Fixed Asset &amp; Depreciation Engine</b><small>Ind AS 16 · 23</small></a>
+              <a class="drop__all" href="engines.html">All products →</a>
+            </div>
+            <div class="mega__col">
+              <span>Core close</span>
+              <a href="engine-ecl.html"><b>Expected Credit Loss Engine</b><small>Ind AS 109 · In development</small></a>
+              <a href="engine-deferred-tax.html"><b>Deferred Tax &amp; ETR Engine</b><small>Ind AS 12 · In development</small></a>
+              <a href="engine-cash-flow.html"><b>Cash Flow Statement Engine</b><small>Ind AS 7 · In development</small></a>
+              <a href="engine-schedule-iii.html"><b>Schedule III Disclosure Pack</b><small>Schedule III · In development</small></a>
+            </div>
+            <div class="mega__col">
+              <span>Specialist</span>
+              <a href="engine-impairment.html"><b>Impairment &amp; CGU Engine</b><small>Ind AS 36 · In development</small></a>
+              <a href="engine-hedge.html"><b>Hedge Accounting Engine</b><small>Ind AS 109 · In development</small></a>
+              <a href="engine-share-payment.html"><b>Share-Based Payment Engine</b><small>Ind AS 102 · In development</small></a>
+              <a href="engine-employee-benefits.html"><b>Employee Benefits Note Builder</b><small>Ind AS 19 · In development</small></a>
+            </div>
+            <a class="mega__spot" href="index.html#book"><em>Spotlight</em><b>The P&amp;L Reset</b><small>The forthcoming Ind AS 118 book by Shreyans Begwani.</small></a>
+          </div>
+        </div>
         <a href="idea.html">The idea</a>
         <a href="audience.html">Who it is for</a>
         <a href="approach.html">Our approach</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="actions">
         <a href="login.html">Member Login</a>
@@ -42,51 +69,69 @@
 </header>
 
 <main id="main">
-  <section class="hero hero--zero">
-    <span class="zero" aria-hidden="true">0</span>
+  <section class="hero hero--focus">
     <div class="wrap">
-      <h1>Before Note 1,<br>there is <span class="mark">Note Zero</span>.</h1>
-      <p>Accounting engines for Ind AS schedules, built around the judgements and assumptions that decide whether your reporting survives review.</p>
-      <div class="cta">
-        <a class="btn" href="request-access.html">Request access</a>
-        <a class="btn btn--ghost" href="engines.html">Explore the engines</a>
-      </div>
-
-      <div class="stage reveal" role="img" aria-label="Illustration of a lease accounting workspace with sample figures">
-        <div class="window">
-          <div class="window__bar"><span>Lease Accounting Engine · Ind AS 116</span><span>Sample data</span></div>
-          <div class="window__body">
-            <div class="window__side">
-              <div class="on">Portfolio</div><div>Lease events</div><div>Disclosures</div><div>Sensitivity</div><div>Governance</div>
-            </div>
-            <div class="window__main">
-              <h3>Office premises, sample lease</h3>
-              <div class="stats">
-                <div class="stat"><span>Lease liability at start</span><strong>₹48,00,000</strong></div>
-                <div class="stat"><span>Discount rate</span><strong>9.00%</strong></div>
-                <div class="stat"><span>Term</span><strong>5 years</strong></div>
-              </div>
-              <div class="table-scroll">
-                <table>
-                  <tr><th>Year</th><th>Opening</th><th>Interest</th><th>Payment</th><th>Closing</th></tr>
-                  <tr><td>Year 1</td><td>48,00,000</td><td>4,32,000</td><td>12,34,044</td><td>39,97,956</td></tr>
-                  <tr><td>Year 2</td><td>39,97,956</td><td>3,59,816</td><td>12,34,044</td><td>31,23,728</td></tr>
-                  <tr><td>Year 3</td><td>31,23,728</td><td>2,81,136</td><td>12,34,044</td><td>21,70,820</td></tr>
-                </table>
-              </div>
-            </div>
+      <div class="focus">
+        <div class="focus__text">
+          <p class="focus__tag">Built for finance leaders</p>
+          <h1>See beyond<br>the <span class="mark">numbers.</span></h1>
+          <p class="focus__lead">Turn complex financial reporting into clarity, confidence and better decisions.</p>
+          <p>Practical Ind AS expertise, financial reporting intelligence and automation, built for CFOs, finance teams and ambitious professionals.</p>
+          <div class="cta cta--left">
+            <a class="btn" href="#solutions">Explore Note Zero</a>
+            <a class="btn btn--ghost" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join the community</a>
           </div>
         </div>
-      </div>
-      <p class="caption">Illustration with sample figures.</p>
-
-      <div class="standards" aria-label="Standards covered or planned">
-        <span>Ind AS 116</span><span>Ind AS 16</span><span>Ind AS 23</span><span>Ind AS 109</span><span>Ind AS 37</span><span>Schedule III</span>
+        <div class="focus__stage reveal">
+          <a class="focus__card" href="insights.html">
+            <span class="focus__top"><span>Note Zero / In focus</span><b>Ind AS 118</b></span>
+            <small>The P&amp;L Reset</small>
+            <strong>Same profit.<br>A different story.</strong>
+            <svg class="focus__ring" viewBox="0 0 360 170" role="img" aria-label="The P and L in three equal parts: operating, investing and financing"><g fill="none" stroke-width="26" transform="rotate(-90 85 85)"><circle cx="85" cy="85" r="66" pathLength="90" stroke="#1F5BFF" stroke-dasharray="29 61" stroke-dashoffset="0"/><circle cx="85" cy="85" r="66" pathLength="90" stroke="#8FA9FF" stroke-dasharray="29 61" stroke-dashoffset="-30"/><circle cx="85" cy="85" r="66" pathLength="90" stroke="#FFFFFF" stroke-dasharray="29 61" stroke-dashoffset="-60"/></g><text x="85" y="93" text-anchor="middle" font-family="Figtree, sans-serif" font-size="24" fill="#FFFFFF">P&amp;L</text><rect x="204" y="45" width="13" height="13" rx="2" fill="#1F5BFF"/><text x="227" y="57" font-size="16" fill="#FFFFFF">Operating</text><rect x="204" y="79" width="13" height="13" rx="2" fill="#8FA9FF"/><text x="227" y="91" font-size="16" fill="#FFFFFF">Investing</text><rect x="204" y="113" width="13" height="13" rx="2" fill="#FFFFFF"/><text x="227" y="125" font-size="16" fill="#FFFFFF">Financing</text></svg>
+            <span class="focus__foot"><span>One performance story.</span><span>Three perspectives.</span></span>
+            <em>Are your systems ready to tell it?</em>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
+  <div class="masterclass">
+    <div class="wrap">
+      <div><small>Complimentary masterclass · Date to be announced</small><strong>The P&amp;L Reset: Ind AS 118</strong></div>
+      <a class="btn btn--light btn--small" href="contact.html?topic=masterclass">Get the invitation</a>
+    </div>
+  </div>
   <div class="ticker" aria-label="Questions a reviewer asks"><div><span>Is the extension option reasonably certain?</span><span>Whose borrowing rate is this?</span><span>Would the auditor reach the same term?</span><span>What changed since last year?</span><span>Who approved that assumption?</span><span>What did the disclosure leave out?</span><span aria-hidden="true">Is the extension option reasonably certain?</span><span aria-hidden="true">Whose borrowing rate is this?</span><span aria-hidden="true">Would the auditor reach the same term?</span><span aria-hidden="true">What changed since last year?</span><span aria-hidden="true">Who approved that assumption?</span><span aria-hidden="true">What did the disclosure leave out?</span></div></div>
+  <section class="section section--tint" id="book">
+    <div class="wrap book">
+      <div class="book__stage reveal" aria-hidden="true">
+        <div class="book__cover">
+          <svg viewBox="0 0 400 580" font-family="Inter, system-ui, sans-serif">
+            <rect width="400" height="580" fill="#0A0E24"/>
+            <text x="36" y="52" font-size="14" font-weight="500" fill="#8FA9FF">IND AS 118</text>
+            <text font-size="78" font-weight="600" letter-spacing="-3" fill="#FFFFFF"><tspan x="32" y="150">The</tspan><tspan x="32" y="228">P&amp;L</tspan><tspan x="32" y="306">Reset<tspan fill="#1F5BFF">.</tspan></tspan></text>
+            <text x="36" y="346" font-size="15" fill="#C7CEE6">The CFO's implementation playbook</text>
+            <g fill="none" stroke-width="20" transform="rotate(-90 92 434)"><circle cx="92" cy="434" r="48" pathLength="90" stroke="#1F5BFF" stroke-dasharray="29 61" stroke-dashoffset="0"/><circle cx="92" cy="434" r="48" pathLength="90" stroke="#8FA9FF" stroke-dasharray="29 61" stroke-dashoffset="-30"/><circle cx="92" cy="434" r="48" pathLength="90" stroke="#FFFFFF" stroke-dasharray="29 61" stroke-dashoffset="-60"/></g><g font-weight="500"><rect x="178" y="394" width="16" height="16" rx="3" fill="#1F5BFF"/><text x="204" y="409" font-size="22" fill="#FFFFFF">Operating</text><rect x="178" y="434" width="16" height="16" rx="3" fill="#8FA9FF"/><text x="204" y="449" font-size="22" fill="#FFFFFF">Investing</text><rect x="178" y="474" width="16" height="16" rx="3" fill="#FFFFFF"/><text x="204" y="489" font-size="22" fill="#FFFFFF">Financing</text></g>
+            <rect x="36" y="514" width="328" height="1" fill="#FFFFFF" opacity=".2"/>
+            <text x="36" y="546" font-size="15" font-weight="500" fill="#FFFFFF">SHREYANS BEGWANI</text>
+          </svg>
+          <i></i>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="book__label">Forthcoming book by Shreyans Begwani</p>
+        <h2>The P&amp;L Reset.</h2>
+        <p class="book__lead">The CFO's implementation playbook for Ind AS 118. It is not simply a presentation exercise: it creates new questions about how performance is classified, explained and communicated.</p>
+        <ol class="rows">
+          <li>How will your operating profit be presented?</li>
+          <li>Can your GL mapping support the new structure?</li>
+          <li>Which management measures require a closer look?</li>
+        </ol>
+        <div class="cta cta--left"><a class="btn" href="contact.html?topic=book">Express interest in the book</a></div>
+      </div>
+    </div>
+  </section>
   <section class="section" id="try">
     <div class="wrap">
       <div class="head reveal">
@@ -112,31 +157,54 @@
     </div>
   </section>
   <section class="section section--thought"><div class="wrap"><aside class="thought"><b>Margin note 0.1</b><p>The number looks precise. The judgement behind it rarely is.</p></aside></div></section>
+  <section class="section section--tint" id="solutions">
+    <div class="wrap">
+      <div class="head reveal"><h2>From complexity to control.</h2><p>Four complementary ways to strengthen your finance function, from technical understanding to implementation.</p></div>
+      <div class="grid4 stagger">
+        <a class="tile" href="contact.html?topic=advisory"><h3>Advisory</h3><p>Implementation, transition, consolidation and technical financial reporting for enterprise finance teams.</p><span>Discuss your needs →</span></a>
+        <a class="tile" href="insights.html"><h3>Intelligence</h3><p>Curated insights and practical perspectives on accounting developments that matter.</p><span>Explore insights →</span></a>
+        <a class="tile" href="contact.html?topic=learning"><h3>Education</h3><p>Masterclasses and structured learning that bridge technical standards and execution.</p><span>Explore learning →</span></a>
+        <a class="tile" href="engines.html"><h3>Automation</h3><p>Purpose-built reporting tools designed to bring repeatability and control to complex workflows.</p><span>Discover tools →</span></a>
+      </div>
+    </div>
+  </section>
   <section class="section" id="engines">
     <div class="wrap">
       <div class="head reveal">
         <h2>Working tools for the close.</h2>
         <p>Each engine takes the inputs you already have, applies the standard and leaves a workpaper an auditor can follow.</p>
       </div>
-      <div class="cards stagger">
-        <article class="card">
-          <span class="tag">Ind AS 116 · Available</span>
-          <h3>Lease Accounting Engine</h3>
-          <p>Modification events, ROU asset and lease liability schedules, security deposits, restoration provisions, disclosures and an Excel workpaper.</p>
-          <a class="btn btn--ghost" href="engines.html">View engine</a>
+      <div class="shows stagger">
+        <article class="show show--lease">
+          <div class="show__text">
+            <h3>Lease Accounting</h3>
+            <p>Record what changed and see the liability, the right-of-use asset and the disclosures follow.</p>
+            <div class="cta cta--left"><a class="btn btn--light" href="engine-lease.html">Explore the engine</a><a class="btn btn--line" href="contact.html?topic=lease">Request a walkthrough</a></div>
+          </div>
+          <div class="app" role="img" aria-label="Illustration of the lease accounting engine with sample data">
+            <div class="app__side"><b>NZ</b><span class=on>Leases</span><span>Events</span><span>Notes</span><span>Export</span></div>
+            <div class="app__main">
+              <p class="app__title">Lease portfolio<span>Sample data</span></p>
+              <div class="app__stats"><div><b>12</b><span>Active leases</span></div><div><b>3</b><span>Changes to review</span></div></div>
+              <ul><li style="--n:0"><span><b>Office premises</b><small>Rent revision</small></span><em><i>Recalculating…</i><i>Updated</i></em></li><li style="--n:1"><span><b>Warehouse</b><small>Term extension</small></span><em><i>Recalculating…</i><i>Updated</i></em></li><li style="--n:2"><span><b>Showroom</b><small>Area surrendered</small></span><em><i>Recalculating…</i><i>Updated</i></em></li><li style="--n:3"><span><b>Guest house</b><small>Security deposit</small></span><em><i>Valuing…</i><i>Valued</i></em></li></ul>
+            </div>
+          </div>
         </article>
-        <article class="card">
-          <span class="tag">Ind AS 16 · 23 · Available</span>
-          <h3>Fixed Asset &amp; Depreciation Engine</h3>
-          <p>Componentisation, Schedule II useful lives, borrowing cost capitalisation, CWIP ageing and impairment triggers, with the tax block alongside.</p>
-          <a class="btn btn--ghost" href="engines.html">View engine</a>
+        <article class="show show--assets">
+          <div class="show__text">
+            <h3>Fixed Assets</h3>
+            <p>Keep the register, depreciation and the tax block reconciled all year, not only in March.</p>
+            <div class="cta cta--left"><a class="btn btn--light" href="engine-fixed-assets.html">Explore the engine</a><a class="btn btn--line" href="contact.html?topic=assets">Request a walkthrough</a></div>
+          </div>
+          <div class="app" role="img" aria-label="Illustration of the fixed asset engine with sample data">
+            <div class="app__side"><b>NZ</b><span class=on>Register</span><span>CWIP</span><span>Tax</span><span>Export</span></div>
+            <div class="app__main">
+              <p class="app__title">Asset register<span>Sample data</span></p>
+              <div class="app__stats"><div><b>248</b><span>Assets</span></div><div><b>5</b><span>Items to check</span></div></div>
+              <ul><li style="--n:0"><span><b>Plant and machinery</b><small>Componentisation</small></span><em><i>Checking…</i><i>Done</i></em></li><li style="--n:1"><span><b>IT equipment</b><small>Useful life</small></span><em><i>Comparing…</i><i>Compared</i></em></li><li style="--n:2"><span><b>Work in progress</b><small>Ageing</small></span><em><i>Ageing…</i><i>Reviewed</i></em></li><li style="--n:3"><span><b>Tax block</b><small>Section 32</small></span><em><i>Matching…</i><i>Matched</i></em></li></ul>
+            </div>
+          </div>
         </article>
-      </div>
-      <div class="soon stagger">
-        <div><strong>Expected Credit Loss</strong>Ind AS 109 · In progress</div>
-        <div><strong>Deferred Tax &amp; ETR</strong>Ind AS 12 · In progress</div>
-        <div><strong>Cash Flow Statement</strong>Ind AS 7 · In progress</div>
-        <div><strong>Schedule III Pack</strong>Disclosures · In progress</div>
       </div>
     </div>
   </section>
@@ -149,6 +217,17 @@
         <a class="tile" href="audience.html"><h3>Who it is for</h3><p>Professionals who do not stop at the paragraph number.</p><span>See who →</span></a>
         <a class="tile" href="approach.html"><h3>Our approach</h3><p>The engine calculates. You decide.</p><span>How we work →</span></a>
       </div>
+    </div>
+  </section>
+  <section class="section dark" id="community">
+    <div class="wrap">
+      <div class="head reveal"><h2>Let's learn. Let's grow.</h2><p>A space for meaningful questions, practical perspectives and conversations that raise the standard of financial reporting.</p></div>
+      <div class="points stagger">
+        <div class="point"><h3>Technical insights</h3><p>Practical Ind AS questions, worked through for application.</p></div>
+        <div class="point"><h3>Peer discussions</h3><p>Compare positions with finance leaders and professionals.</p></div>
+        <div class="point"><h3>Live sessions</h3><p>Focused masterclasses built around real reporting problems.</p></div>
+      </div>
+      <div class="cta cta--left"><a class="btn btn--light" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join the community</a></div>
     </div>
   </section>
   <section class="section closing">
@@ -166,9 +245,9 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
-      <div><a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a><p>The thinking before financial reporting.</p></div>
-      <div><h4>Product</h4><ul><li><a href="engines.html">Engines</a></li><li><a href="login.html">Member Login</a></li><li><a href="request-access.html">Request access</a></li></ul></div>
-      <div><h4>Note Zero</h4><ul><li><a href="idea.html">The idea</a></li><li><a href="audience.html">Who it is for</a></li><li><a href="approach.html">Our approach</a></li><li><a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="https://www.linkedin.com/groups/32850004/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      <div><a class="brand" href="/"><img src="assest/note-zero-logo.svg" alt="">Note Zero</a><p>The thinking before financial reporting.</p></div>
+      <div><h4>Product</h4><ul><li><a href="engines.html">Products</a></li><li><a href="login.html">Member Login</a></li><li><a href="request-access.html">Request access</a></li></ul></div>
+      <div><h4>Note Zero</h4><ul><li><a href="idea.html">The idea</a></li><li><a href="audience.html">Who it is for</a></li><li><a href="approach.html">Our approach</a></li><li><a href="insights.html">Insights</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="https://www.linkedin.com/groups/32850004/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
     </div>
     <small>© <span id="year">2026</span> Note Zero</small>
@@ -178,7 +257,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const rupees = n => "₹" + Math.round(n).toLocaleString("en-IN");
-  const pay = 1234044;
+  const pay = 4800000 * 0.09 / (1 - Math.pow(1.09, -5));  // 12,34,044 rounded
   let shown = 4800000, frame;
   const update = () => {
     const r = $("rate").value / 100, n = +$("term").value;
