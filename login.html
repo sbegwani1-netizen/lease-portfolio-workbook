@@ -104,6 +104,16 @@
   </div>
 </footer>
 <script>
+// Members pick which engine to open instead of landing in one of them.
+function showEngines() {
+  const card = document.querySelector(".auth__card");
+  card.innerHTML = '<h2>Choose an engine</h2><p>You are logged in.</p>' +
+    '<a class="btn" href="app.html">Lease Accounting Engine</a>' +
+    '<a class="btn btn--ghost" href="fixed-assest.html">Fixed Asset &amp; Depreciation Engine</a>' +
+    '<p class="auth__small"><button type="button" class="linklike" id="signOut">Log out</button></p>';
+  document.getElementById("signOut").addEventListener("click", logout);
+}
+window.supabaseClient.auth.getSession().then(({ data: { session } }) => { if (session) showEngines(); });
 const password = document.getElementById("password");
 const toggle = document.getElementById("togglePassword");
 const message = document.getElementById("message");
@@ -118,7 +128,7 @@ document.querySelector(".auth__card").addEventListener("submit", async (event) =
   if (!email || !password.value) { message.textContent = "Enter your email address and password."; return; }
   message.textContent = "Checking…";
   const result = await login(email, password.value);
-  if (result.success) window.location.href = "app.html";
+  if (result.success) showEngines();
   else message.textContent = result.message;
 });
 </script>

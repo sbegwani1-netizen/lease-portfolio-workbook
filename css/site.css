@@ -572,3 +572,6 @@ h1,h2,h3,.hero h1,.hero--page h1,.hero--focus .focus h1{letter-spacing:-.022em;}
 @keyframes flow{to{stroke-dashoffset:-34}}
 @keyframes pulse{50%{transform:scale(1.35);opacity:.45}}
 @keyframes tick{0%,10%{stroke-dashoffset:10}30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:10}}
+
+/* engine chooser after member login */
+.auth__card .linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}
