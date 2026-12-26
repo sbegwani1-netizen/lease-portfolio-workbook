@@ -1,0 +1,46 @@
+/* Version 2 in the website's look. Loaded after the screens' own stylesheet. */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap");
+:root{--navy:#0A0E24;--blue:#1F5BFF;--blue-d:#1747CC;--lime:#1F5BFF;--ink:#0C0E14;--ink2:#44464F;--ink3:#73757D;--line:#E3E1DA;--line2:#EDEBE5;--bg:#F1F0EB;--sel:#EEF2FF;--s1:#1F5BFF;--head:"Figtree",sans-serif}
+body{background:#FAFAF7;font-family:"Figtree",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.022em}
+
+/* side menu: light, as on the site */
+.side{background:#FFFFFF;color:var(--ink2);border-right:1px solid var(--line)}
+.brand{color:var(--ink);font-weight:700;letter-spacing:-.02em}
+.brand>:first-child{display:none}
+.brand::before{content:"";width:32px;height:32px;flex:none;background:url(../assest/note-zero-logo.svg) center/contain no-repeat}
+.brand small{color:var(--ink3);font-family:"Figtree",sans-serif;font-weight:500;letter-spacing:0}
+.side nav a{color:var(--ink2);border-radius:999px;padding:8px 14px}
+.side nav a:hover{background:#F1F0EB;color:var(--ink)}
+.side nav a.on{color:#fff;background:var(--ink);box-shadow:none;font-weight:600}
+.side nav hr,.who{border-color:var(--line)}
+.side nav hr{border-top-color:var(--line)}
+.who b{color:var(--ink)}
+.who button{color:var(--blue)}
+.count{background:var(--blue);color:#fff}
+.demo{background:var(--sel);color:var(--blue-d)}
+
+.top{background:rgba(250,250,247,.92);backdrop-filter:blur(12px)}
+.btn{border-radius:999px;border-color:var(--line);font-weight:600;padding-inline:16px}
+.btn:hover{background:#F1F0EB}
+.btn.p{background:var(--ink);border-color:var(--ink)}
+.btn.p:hover{background:#262A36}
+.btn.s{padding-inline:11px}
+input,select,textarea{border-color:#D6D3CA;border-radius:8px}
+input:disabled,select:disabled{background:#F1F0EB}
+.tw,.hits,.pop,.cal button{border-radius:12px}
+.hits,.pop{box-shadow:0 18px 40px rgba(10,14,36,.14)}
+th{background:#F1F0EB}
+tr.tot td{background:#F7F6F2;border-top-color:#C9C6BC}
+.stmt th{border-bottom-color:#C9C6BC;background:none}
+.lead{border-bottom-color:var(--ink)}
+.lead .big{font-weight:700;letter-spacing:-.03em}
+.note{background:var(--sel);border-radius:0 8px 8px 0}
+.tag{background:#F1F0EB}
+.tag.info{background:var(--sel)}
+.num{border-bottom-color:#B9B6AD}
+.veil{background:rgba(10,14,36,.35)}
+.toast{border-radius:999px}
+.login .l{background:radial-gradient(120% 140% at 15% 0%,#2A4BC4 0%,#111B52 45%,#0A0E24 100%)}
+#boot{font-family:"Figtree",system-ui,sans-serif;color:var(--ink2)}
+.version{font-family:"Figtree",system-ui,sans-serif;border-color:var(--line)}
