@@ -5,12 +5,6 @@
   if (!session) { location.replace("login.html"); return; }
   const user = session.user;
 
-  const status = document.getElementById("saved");
-  const store = await window.openStore(window.supabaseClient, user, (text, problem) => {
-    status.textContent = text;
-    status.classList.toggle("problem", !!problem);
-  });
-
   const worker = new Worker("v2/worker.js");
   const waiting = new Map();
   let next = 0;
@@ -20,11 +14,21 @@
     worker.postMessage({ ...message, id });
   });
   worker.onmessage = ({ data }) => {
+    if (data.progress) { if (note.isConnected) note.textContent = data.progress + "…"; return; }
     const wait = waiting.get(data.id);
     waiting.delete(data.id);
     if (data.error) wait.no(new Error(data.error));
     else wait.ok(data);
   };
+
+  const warming = ask({ cmd: "warm" });
+  warming.catch(() => {});
+
+  const status = document.getElementById("saved");
+  const store = await window.openStore(window.supabaseClient, user, (text, problem) => {
+    status.textContent = text;
+    status.classList.toggle("problem", !!problem);
+  });
 
   const json = (status, value) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
   const realFetch = window.fetch.bind(window);
@@ -44,6 +48,7 @@
   };
 
   try {
+    await warming;
     await ask({ cmd: "start", email: user.email, state: store.state() });
   } catch (error) {
     note.textContent = "Version 2 could not start: " + error.message + ". Use version 1 for now.";
