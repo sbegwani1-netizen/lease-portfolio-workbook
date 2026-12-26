@@ -1,4 +1,4 @@
-.version{position:fixed;right:14px;bottom:14px;z-index:1000;display:flex;gap:2px;padding:3px;background:#fff;border:1px solid #D9DCE6;border-radius:999px;box-shadow:0 4px 16px rgba(13,21,64,.14);font:600 12.5px/1 system-ui,sans-serif;}
+.version{position:fixed;right:14px;bottom:14px;z-index:45;display:flex;gap:2px;padding:3px;background:#fff;border:1px solid #D9DCE6;border-radius:999px;box-shadow:0 4px 16px rgba(13,21,64,.14);font:600 12.5px/1 system-ui,sans-serif;}
 .version a,.version b{padding:8px 14px;border-radius:999px;color:#44464F;text-decoration:none;}
 .version b{background:#0C0E14;color:#fff;}
 .version a:hover{background:#F1F0EB;}

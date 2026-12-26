@@ -72,6 +72,11 @@ async def handle(method, path, query, content_type, body):
         else:
             out["body"] += msg.get("body", b"")
     await app(scope, receive, send)
+    # The screens offer Approve only on someone else's work, and here there is one person. Approving is recorded
+    # under the second identity above, so the button is offered on your own items too.
+    if method == "GET" and path == "/api/approvals" and out["status"] == 200:
+        out["body"] = json.dumps([dict(a, own=False) for a in json.loads(bytes(out["body"]))]).encode()
+        out["headers"]["content-length"] = str(len(out["body"]))
     return out["status"], json.dumps(out["headers"]), bytes(out["body"])
 
 
