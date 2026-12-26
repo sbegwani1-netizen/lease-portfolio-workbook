@@ -19,3 +19,11 @@ h1,h2,h3,.brand-name,.card-header h2,.logo{font-family:'Figtree',sans-serif !imp
 .wrap{max-width:var(--maxw);padding-inline:clamp(20px,4vw,88px);}
 /* the policy text stays a readable column */
 main.wrap{max-width:860px;}
+
+/* header logo matches the rest of the site */
+a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+a.brand img{width:34px;height:34px;}
+a.brand .brand-name{font-size:23px !important;font-weight:700 !important;letter-spacing:-.02em !important;line-height:1;}
+
+/* opt in to the same page transition as the rest of the site, or the browser aborts it with an error */
+@view-transition{navigation:auto;}
