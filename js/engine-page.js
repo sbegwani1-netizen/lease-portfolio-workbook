@@ -6,7 +6,6 @@
 
   window.supabaseClient.auth.getSession().then(({ data: { session } }) => {
     if (!session) return;
-    if (app === "app.html") window.preloadLeaseEngine?.();
     form.innerHTML = '<p>You are already logged in.</p><a class="btn" href="' + app + '">Open engine</a>';
   });
 

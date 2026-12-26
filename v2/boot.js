@@ -1,11 +1,11 @@
-/* Version 2 of the lease engine: sign-in check, saving, and routing /api calls to the worker. */
+/* Version 2 of the lease engine: sign-in check, saving, and routing /api calls to the JavaScript engine. */
 (async () => {
   const note = document.getElementById("boot");
   const { data: { session } } = await window.supabaseClient.auth.getSession();
   if (!session) { location.replace("login.html"); return; }
   const user = session.user;
 
-  const worker = new Worker("v2/worker.js");
+  const worker = new Worker("v2/engine-js/worker.js", { type: "module" });
   const waiting = new Map();
   let next = 0;
   const ask = message => new Promise((ok, no) => {
@@ -14,15 +14,12 @@
     worker.postMessage({ ...message, id });
   });
   worker.onmessage = ({ data }) => {
-    if (data.progress) { if (note.isConnected) note.textContent = data.progress + "…"; return; }
     const wait = waiting.get(data.id);
     waiting.delete(data.id);
     if (data.error) wait.no(new Error(data.error));
     else wait.ok(data);
   };
-
-  const warming = ask({ cmd: "warm" });
-  warming.catch(() => {});
+  worker.onerror = () => { waiting.forEach(w => w.no(new Error("the engine did not load"))); waiting.clear(); };
 
   const status = document.getElementById("saved");
   const store = await window.openStore(window.supabaseClient, user, (text, problem) => {
@@ -31,6 +28,7 @@
   });
 
   const json = (status, value) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json" } });
+  const keep = state => store.save(state).catch(() => alert("Your last change could not be saved in this browser."));
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input, init = {}) => {
     const address = typeof input === "string" ? input : input.url;
@@ -41,15 +39,22 @@
     const request = new Request(url, init);
     const method = request.method;
     if (method !== "GET" && store.blocked()) return json(409, { detail: "Your leases were changed on another computer. Reload this page before making more changes." });
-    const body = method === "GET" ? null : await request.arrayBuffer();
-    const reply = await ask({ method, path: url.pathname, query: url.search.slice(1), type: request.headers.get("content-type"), body });
-    if (reply.state) await store.save(reply.state).catch(() => alert("Your last change could not be saved in this browser."));
-    return new Response([204, 304].includes(reply.status) ? null : reply.body, { status: reply.status, headers: reply.headers });
+    let body = {};
+    if ((request.headers.get("content-type") || "").startsWith("multipart/")) {
+      for (const [key, value] of await request.formData())
+        if (value instanceof File) body.file = { name: value.name, bytes: new Uint8Array(await value.arrayBuffer()) };
+        else body[key] = value;
+    } else if (method !== "GET") body = JSON.parse((await request.text()) || "{}");
+    const { reply, state } = await ask({ method, path: url.pathname, query: url.search.slice(1), body });
+    if (state && !store.blocked()) await keep(state);
+    if (!reply.file) return json(reply.status, reply.body);
+    const name = reply.file.name.replace(/[^\x20-\x7e]|"/g, "_");
+    return new Response(reply.file.bytes, { headers: { "Content-Type": reply.file.type, "Content-Disposition": `attachment; filename="${name}"` } });
   };
 
   try {
-    await warming;
-    await ask({ cmd: "start", email: user.email, state: store.state() });
+    const { state } = await ask({ cmd: "start", email: user.email, state: store.state() });
+    if (state) await keep(state);  // data from the Python engine, converted
   } catch (error) {
     note.textContent = "Version 2 could not start: " + error.message + ". Use version 1 for now.";
     return;
