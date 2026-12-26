@@ -1,25 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Note Zero — Ind AS 116 Lease Accounting Engine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/auth.css">
-<script src="js/app.js" defer></script>
-<link rel="stylesheet" href="css/app.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/guard.js"></script>
-<script src="js/cloud-storage.js"></script>
-<script src="js/local-storage.js"></script>
-<script src="js/storage.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lease Accounting Engine | Note Zero</title>
+<link rel="icon" href="assest/note-zero-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="v2/assets/index-B21uOxZs.css">
+<link rel="stylesheet" href="v2/switch.css">
 </head>
 <body>
-<div id="app"></div>
-
+<p id="boot" role="status">Starting the lease engine. The first time can take up to a minute.</p>
+<div id="root"></div>
+<nav class="version" aria-label="Engine version"><b>Version 2</b><a href="app-v1.html">Version 1</a><span id="saved" role="status"></span></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="v2/store.js"></script>
+<script src="v2/boot.js"></script>
 </body>
 </html>
