@@ -66,6 +66,8 @@ window.openStore = async function (client, user, show) {
   return {
     state: () => copy && copy.bytes,
     blocked: () => conflict,
+    // The data as the Python version last saved it, kept in this browser only.
+    setAside: bytes => keep(bytes, user.id + ":python"),
     async save(bytes) {
       copy = { bytes, revision: copy ? copy.revision : 0, dirty: true };
       await keep(copy);

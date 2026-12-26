@@ -53,8 +53,9 @@
   };
 
   try {
-    const { state } = await ask({ cmd: "start", email: user.email, state: store.state() });
-    if (state) await keep(state);  // data from the Python engine, converted
+    const { state, backup } = await ask({ cmd: "start", email: user.email, state: store.state(), keepsBackup: true });
+    if (backup) await store.setAside(backup);  // before the save that leaves it out
+    if (state) await keep(state);
   } catch (error) {
     note.textContent = "Version 2 could not start: " + error.message + ". Use version 1 for now.";
     return;

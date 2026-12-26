@@ -1,13 +1,20 @@
 /* Background thread for version 2: answers the screens' /api requests with the JavaScript engine. */
-let api, store, converter, db;
+let api, store, converter, uploads, db;
 
-async function start({ email, state }) {
-  [api, store, converter] = await Promise.all([import("./api.js"), import("./db.js"), import("./convert.js")]);
+async function start({ email, state, keepsBackup }) {
+  [api, store, converter, uploads] = await Promise.all([import("./api.js"), import("./db.js"), import("./convert.js"), import("./uploads.js")]);
   const bytes = state ? new Uint8Array(state) : null;
   // Data saved by the earlier Python engine is converted once, then saved in the new form.
   const old = bytes && converter.isPythonData(bytes);
   db = api.createWorkspace(email, !bytes ? undefined : old ? converter.convertPython(bytes) : await store.fromBytes(bytes));
-  return { state: old ? await store.toBytes(db) : null };
+  // The original Python data is no longer carried inside every save. It is handed back once for the page to set
+  // aside on this computer, and only to a page that says it will do so.
+  let backup = null;
+  if (db.legacy && keepsBackup) {
+    backup = uploads.fromBase64(db.legacy);
+    delete db.legacy;
+  }
+  return { state: old || backup ? await store.toBytes(db) : null, backup };
 }
 
 async function request(m) {
