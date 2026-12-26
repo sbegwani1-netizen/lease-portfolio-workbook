@@ -9,50 +9,102 @@
 <link rel="icon" href="assest/note-zero-favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/legal.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
 </head>
 <body>
-<div class="idstrip" aria-hidden="true"></div>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="/">Note Zero</a>
-    <a href="privacy.html">Privacy Policy</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap">
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <div class="links">
+        <a href="engines.html">Engines</a>
+        <a href="idea.html">The idea</a>
+        <a href="audience.html">Who it is for</a>
+        <a href="approach.html">Our approach</a>
+      </div>
+      <div class="actions">
+        <a href="login.html">Member Login</a>
+        <a class="btn btn--small" href="request-access.html">Request access</a>
+      </div>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="draft-banner" role="note">
+<main id="main">
+  <section class="hero hero--page">
+    <div class="wrap">
+      <h1>Terms of Use</h1>
+      <p>The agreement between you and Note Zero when you use an account.</p>
+    </div>
+  </section>
+  <div class="wrap legal">
+    <aside class="legal__side">
+      <nav aria-label="On this page">
+          <a href="#service">Service</a>
+          <a href="#accounts">Accounts</a>
+          <a href="#not-professional-advice">Not professional advice</a>
+          <a href="#your-records">Your records</a>
+          <a href="#your-data">Your data</a>
+          <a href="#our-rights">Our rights</a>
+          <a href="#acceptable-use">Acceptable use</a>
+          <a href="#fees">Fees</a>
+          <a href="#availability">Availability</a>
+          <a href="#ending-use">Ending use</a>
+          <a href="#warranties">Warranties</a>
+          <a href="#liability">Liability</a>
+          <a href="#indemnity">Indemnity</a>
+          <a href="#changes">Changes</a>
+          <a href="#law">Law</a>
+          <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+    <article class="legal__body">
+      <div class="draft-banner" role="note">
     <strong>Draft for legal review. Not in effect.</strong>
     Highlighted items are still unknown.
   </div>
-
-  <h1>Terms of Use</h1>
-  <p class="effective">Effective date: <mark>[date]</mark></p>
-  <p>These terms are an agreement between you and <mark>[legal entity]</mark> for using NoteZero. By using an account you accept them. If you act for an organisation, you confirm you may bind it.</p>
+      <p class="effective">Effective date: <mark>[date]</mark></p>
+      <p>These terms are an agreement between you and <mark>[legal entity]</mark> for using NoteZero. By using an account you accept them. If you act for an organisation, you confirm you may bind it.</p>
 
   <ol>
-    <li><strong>Service.</strong> NoteZero provides accounting calculation tools, such as lease accounting and fixed asset registers, and reporting content.</li>
-    <li><strong>Accounts.</strong> Access is by approval. Keep your password private, do not share the account, and tell us promptly about any misuse.</li>
-    <li><strong>Not professional advice.</strong> Outputs are working aids. They are not accounting, audit, tax or legal advice. You must review inputs, assumptions and results before relying on them.</li>
-    <li><strong>Your records.</strong> NoteZero is not your statutory books of account. Keep your own records and backups.</li>
-    <li><strong>Your data.</strong> You own the data you enter. You permit us to store and process it only to provide and secure the service. The <a href="privacy.html">privacy policy</a> explains personal data.</li>
-    <li><strong>Our rights.</strong> The software, design and content belong to <mark>[legal entity]</mark>. You may use outputs in your own or your client’s work. You may not resell, copy or reverse engineer the service.</li>
-    <li><strong>Acceptable use.</strong> Do not break the law, access another user’s data, introduce harmful code, or test security without written permission.</li>
-    <li><strong>Fees.</strong> <mark>[Free during early access / price, billing period, taxes, renewal and refunds.]</mark></li>
-    <li><strong>Availability.</strong> We may change, suspend or withdraw features. We do not promise uninterrupted or error-free service.</li>
-    <li><strong>Ending use.</strong> You may close your account at any time. We may suspend it for a breach of these terms. You may export your data for <mark>[30 days]</mark> after closure.</li>
-    <li><strong>Warranties.</strong> To the extent the law allows, the service is provided as is, without implied warranties.</li>
-    <li><strong>Liability.</strong> To the extent the law allows, we are not liable for indirect loss, lost profit, or penalties arising from your filings. Our total liability is limited to the fees you paid in the previous 12 months, or <mark>[amount]</mark> if you paid none.</li>
-    <li><strong>Indemnity.</strong> You will cover claims caused by your unlawful use or by data you had no right to enter.</li>
-    <li><strong>Changes.</strong> We will give <mark>[15 days’]</mark> notice of significant changes by email.</li>
-    <li><strong>Law.</strong> Indian law applies. Courts at <mark>[city]</mark> have exclusive jurisdiction.</li>
-    <li><strong>Contact.</strong> <mark>[email]</mark></li>
+    <li id="service"><strong>Service.</strong> NoteZero provides accounting calculation tools, such as lease accounting and fixed asset registers, and reporting content.</li>
+    <li id="accounts"><strong>Accounts.</strong> Access is by approval. Keep your password private, do not share the account, and tell us promptly about any misuse.</li>
+    <li id="not-professional-advice"><strong>Not professional advice.</strong> Outputs are working aids. They are not accounting, audit, tax or legal advice. You must review inputs, assumptions and results before relying on them.</li>
+    <li id="your-records"><strong>Your records.</strong> NoteZero is not your statutory books of account. Keep your own records and backups.</li>
+    <li id="your-data"><strong>Your data.</strong> You own the data you enter. You permit us to store and process it only to provide and secure the service. The <a href="privacy.html">privacy policy</a> explains personal data.</li>
+    <li id="our-rights"><strong>Our rights.</strong> The software, design and content belong to <mark>[legal entity]</mark>. You may use outputs in your own or your client’s work. You may not resell, copy or reverse engineer the service.</li>
+    <li id="acceptable-use"><strong>Acceptable use.</strong> Do not break the law, access another user’s data, introduce harmful code, or test security without written permission.</li>
+    <li id="fees"><strong>Fees.</strong> <mark>[Free during early access / price, billing period, taxes, renewal and refunds.]</mark></li>
+    <li id="availability"><strong>Availability.</strong> We may change, suspend or withdraw features. We do not promise uninterrupted or error-free service.</li>
+    <li id="ending-use"><strong>Ending use.</strong> You may close your account at any time. We may suspend it for a breach of these terms. You may export your data for <mark>[30 days]</mark> after closure.</li>
+    <li id="warranties"><strong>Warranties.</strong> To the extent the law allows, the service is provided as is, without implied warranties.</li>
+    <li id="liability"><strong>Liability.</strong> To the extent the law allows, we are not liable for indirect loss, lost profit, or penalties arising from your filings. Our total liability is limited to the fees you paid in the previous 12 months, or <mark>[amount]</mark> if you paid none.</li>
+    <li id="indemnity"><strong>Indemnity.</strong> You will cover claims caused by your unlawful use or by data you had no right to enter.</li>
+    <li id="changes"><strong>Changes.</strong> We will give <mark>[15 days’]</mark> notice of significant changes by email.</li>
+    <li id="law"><strong>Law.</strong> Indian law applies. Courts at <mark>[city]</mark> have exclusive jurisdiction.</li>
+    <li id="contact"><strong>Contact.</strong> <mark>[email]</mark></li>
   </ol>
+    </article>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">© Note Zero · <a href="privacy.html">Privacy Policy</a></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a><p>The thinking before financial reporting.</p></div>
+      <div><h4>Product</h4><ul><li><a href="engines.html">Engines</a></li><li><a href="login.html">Member Login</a></li><li><a href="request-access.html">Request access</a></li></ul></div>
+      <div><h4>Note Zero</h4><ul><li><a href="idea.html">The idea</a></li><li><a href="audience.html">Who it is for</a></li><li><a href="approach.html">Our approach</a></li><li><a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="https://www.linkedin.com/groups/32850004/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+    </div>
+    <small>© <span id="year">2026</span> Note Zero</small>
+  </div>
 </footer>
 </body>
 </html>

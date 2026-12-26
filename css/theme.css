@@ -1,0 +1,20 @@
+/* Shared look for the pages that keep their own stylesheet. Load it last. */
+:root{
+  --primary:#0C0E14; --secondary:#0C0E14; --bg:#FAFAF7; --surface:#FFFFFF; --surface-tint:#F1F0EB;
+  --text:#0C0E14; --text-2:#44464F; --muted:#5F616A; --faint:#73757D; --line:#E3E1DA; --line-soft:#EDEBE5;
+  --radius:6px; --radius-lg:12px; --maxw:100%;
+  --font-display:'Newsreader',Georgia,serif;
+  --navy:#0C0E14; --blue:#0C0E14; --blue-dark:#262A36; --blue-light:#F1F0EB; --ink:#0C0E14; --line-light:#EDEBE5;
+  --primary-hover:#262A36; --heading:#0C0E14; --background:#FAFAF7; --border:#E3E1DA;
+}
+body{background:#FAFAF7;}
+h1,h2,h3,.brand-name,.card-header h2,.logo{font-family:'Newsreader',Georgia,serif !important;font-weight:400 !important;letter-spacing:-.015em !important;}
+.idstrip{display:none;}
+.brand-name{font-size:21px !important;}
+.btn-primary,.primary-button,#set-password-btn{background:#0C0E14;border-color:#0C0E14;color:#fff;}
+.btn-primary:hover,.primary-button:hover,#set-password-btn:hover{background:#262A36;border-color:#262A36;}
+.branding{background:radial-gradient(120% 140% at 15% 0%,#2A4BC4 0%,#111B52 45%,#0A0E24 100%) !important;}
+.brand-mark{width:44px;height:44px;background:#fff;border-radius:8px;padding:5px;display:block;margin-bottom:10px;}
+.wrap{max-width:var(--maxw);padding-inline:clamp(20px,4vw,88px);}
+/* the policy text stays a readable column */
+main.wrap{max-width:860px;}

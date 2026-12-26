@@ -9,29 +9,64 @@
 <link rel="icon" href="assest/note-zero-favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/legal.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
 </head>
 <body>
-<div class="idstrip" aria-hidden="true"></div>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="/">Note Zero</a>
-    <a href="terms.html">Terms of Use</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap">
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <div class="links">
+        <a href="engines.html">Engines</a>
+        <a href="idea.html">The idea</a>
+        <a href="audience.html">Who it is for</a>
+        <a href="approach.html">Our approach</a>
+      </div>
+      <div class="actions">
+        <a href="login.html">Member Login</a>
+        <a class="btn btn--small" href="request-access.html">Request access</a>
+      </div>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="draft-banner" role="note">
+<main id="main">
+  <section class="hero hero--page">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p>What we collect, why we hold it and what you can ask us to do.</p>
+    </div>
+  </section>
+  <div class="wrap legal">
+    <aside class="legal__side">
+      <nav aria-label="On this page">
+          <a href="#what-we-collect-and-why">What we collect and why</a>
+          <a href="#consent">Consent</a>
+          <a href="#who-else-handles-the-data">Who else handles the data</a>
+          <a href="#browser-storage">Browser storage</a>
+          <a href="#how-long-we-keep-it">How long we keep it</a>
+          <a href="#security">Security</a>
+          <a href="#your-rights">Your rights</a>
+          <a href="#complaints">Complaints</a>
+          <a href="#children-and-changes">Children and changes</a>
+      </nav>
+    </aside>
+    <article class="legal__body">
+      <div class="draft-banner" role="note">
     <strong>Draft for legal review. Not in effect.</strong>
     Highlighted items are still to be confirmed, and the wording may change.
   </div>
+      <p class="effective">Effective date: <mark>[date]</mark></p>
+      <p>NoteZero (“we”) is run by <mark>[legal entity]</mark>, <mark>[registered address]</mark>. This policy covers notezero.in and its accounting engines.</p>
 
-  <h1>Privacy Policy</h1>
-  <p class="effective">Effective date: <mark>[date]</mark></p>
-  <p>NoteZero (“we”) is run by <mark>[legal entity]</mark>, <mark>[registered address]</mark>. This policy covers notezero.in and its accounting engines.</p>
-
-  <h2>What we collect and why</h2>
+  <h2 id="what-we-collect-and-why">What we collect and why</h2>
   <div class="table-scroll">
     <table>
       <thead><tr><th>Data</th><th>Examples</th><th>Purpose</th></tr></thead>
@@ -45,10 +80,10 @@
   </div>
   <p>Workspace data may name individuals, such as a landlord or a preparer. You must have the right to enter it. For that data we act on your organisation’s instructions.</p>
 
-  <h2>Consent</h2>
+  <h2 id="consent">Consent</h2>
   <p>We use access-request data with your consent. You can withdraw it at any time by writing to <mark>[privacy email]</mark>. Withdrawal does not affect earlier use.</p>
 
-  <h2>Who else handles the data</h2>
+  <h2 id="who-else-handles-the-data">Who else handles the data</h2>
   <p>We do not sell personal data. These providers process it or receive technical details when you use the site:</p>
   <ul>
     <li>Supabase: login and database, hosted in Mumbai, India</li>
@@ -58,31 +93,41 @@
   </ul>
   <p>We also disclose data when the law requires it. Some providers may process data outside India.</p>
 
-  <h2>Browser storage</h2>
+  <h2 id="browser-storage">Browser storage</h2>
   <p>The site keeps your sign-in session and a copy of lease data in your browser’s storage. Clear it after using a shared computer. We use no advertising or analytics trackers.</p>
 
-  <h2>How long we keep it</h2>
+  <h2 id="how-long-we-keep-it">How long we keep it</h2>
   <ul>
     <li>Access requests: <mark>[12 months]</mark> after our decision</li>
     <li>Account and workspace data: while the account is open, then deleted within <mark>[90 days]</mark></li>
     <li>Logs: at least one year where law requires it</li>
   </ul>
 
-  <h2>Security</h2>
+  <h2 id="security">Security</h2>
   <p>We use encrypted connections and limit access to each account’s data. No system is completely secure. We report breaches to affected people and authorities as the law requires.</p>
 
-  <h2>Your rights</h2>
+  <h2 id="your-rights">Your rights</h2>
   <p>You can ask to see, correct or erase your personal data, withdraw consent, or nominate someone to act for you. Write to <mark>[privacy email]</mark>. We reply within <mark>[30 days]</mark>.</p>
 
-  <h2>Complaints</h2>
+  <h2 id="complaints">Complaints</h2>
   <p>Grievance contact: <mark>[name]</mark>, <mark>[email]</mark>. If we do not resolve a complaint, you may take it to the Data Protection Board of India once that route is available.</p>
 
-  <h2>Children and changes</h2>
+  <h2 id="children-and-changes">Children and changes</h2>
   <p>The service is for working professionals aged 18 or over. We will post changes here and email account holders about significant ones.</p>
+    </article>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">© Note Zero · <a href="terms.html">Terms of Use</a></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a><p>The thinking before financial reporting.</p></div>
+      <div><h4>Product</h4><ul><li><a href="engines.html">Engines</a></li><li><a href="login.html">Member Login</a></li><li><a href="request-access.html">Request access</a></li></ul></div>
+      <div><h4>Note Zero</h4><ul><li><a href="idea.html">The idea</a></li><li><a href="audience.html">Who it is for</a></li><li><a href="approach.html">Our approach</a></li><li><a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="https://www.linkedin.com/groups/32850004/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+    </div>
+    <small>© <span id="year">2026</span> Note Zero</small>
+  </div>
 </footer>
 </body>
 </html>

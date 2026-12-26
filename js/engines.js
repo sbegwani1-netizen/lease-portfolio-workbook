@@ -203,6 +203,8 @@ async function updateHeader() {
 
     } = await window.supabaseClient.auth.getSession();
 
+    if (!authButton) return;
+
     if (session) {
 
         authButton.textContent = "Log Out";

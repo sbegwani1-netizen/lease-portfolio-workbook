@@ -3,422 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0D1540">
-
-<!-- ============================================================
-     SEO / SOCIAL
-     ============================================================ -->
+<meta name="theme-color" content="#FAFAF7">
 <title>Note Zero | The Thinking Before Financial Reporting</title>
-<meta name="description" content="Note Zero explores the decisions, judgements, disclosures and stories that shape financial reporting before the numbers reach Note 1.">
-<link rel="canonical" href="YOUR_CANONICAL_URL">
+<meta name="description" content="Ind AS accounting engines and the judgements behind financial reporting.">
 <link rel="icon" href="assest/note-zero-favicon.png" type="image/png">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Note Zero">
-<meta property="og:title" content="Note Zero | The Thinking Before Financial Reporting">
-<meta property="og:description" content="Note Zero explores the decisions, judgements, disclosures and stories that shape financial reporting before the numbers reach Note 1.">
-<meta property="og:url" content="YOUR_CANONICAL_URL">
-<meta property="og:image" content="note-zero-og-image.jpg">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Note Zero | The Thinking Before Financial Reporting">
-<meta name="twitter:description" content="Note Zero explores the decisions, judgements, disclosures and stories that shape financial reporting before the numbers reach Note 1.">
-<meta name="twitter:image" content="note-zero-og-image.jpg">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/site.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/auth.js"></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Note Zero",
-  "url": "YOUR_CANONICAL_URL",
-  "logo": "note-zero-logo.png",
-  "description": "A financial reporting knowledge community exploring the judgements, assumptions and disclosures that shape financial statements before Note 1.",
-  "sameAs": ["https://www.linkedin.com/groups/32850004/"]
-}
-</script>
-
-<!-- Fonts: Space Grotesk (display) · Inter (body) · JetBrains Mono (references) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/landing.css">
-<script src="js/landing.js" defer></script>
+<script>if (new URLSearchParams(location.search).get("login") === "true") location.replace("login.html");</script>
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/motion.js" defer></script>
 </head>
-
-<body class="no-js">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="idstrip" aria-hidden="true"></div>
-
-<!-- ============================================================
-     HEADER / NAVIGATION
-     ============================================================ -->
-<header class="site-header" id="site-header">
+<header class="header">
   <div class="wrap">
-    <nav class="nav" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Note Zero — home">
-        <!-- LOGO
-             The Note Zero mark, inlined as a data URI so the page renders correctly
-             on its own, with no missing-file risk. To serve it as a normal asset
-             instead, replace the whole src value with: src="note-zero-logo.png"
-             (that file ships alongside this one). The mark is square (1:1) — keep
-             width and height equal or it will distort. Both attributes are set to
-             reserve the box and prevent layout shift. -->
-        <img src="data:image/png;base64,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"
-             width="40" height="40" alt="Note Zero">
-        <span class="brand-name">Note Zero<span>Before Note 1</span></span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#idea">About</a></li>
-        <li><a href="#explore">What We Explore</a></li>
-        <li><a href="#audience">Who It Is For</a></li>
-        <!-- <li><a href="#member">Join Note Zero</a></li> -->
-      </ul>
-
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="engines.html">Engines</a>
-        <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false">Menu</button>
+      <div class="links">
+        <a href="engines.html">Engines</a>
+        <a href="idea.html">The idea</a>
+        <a href="audience.html">Who it is for</a>
+        <a href="approach.html">Our approach</a>
       </div>
-
-      <button type="button" class="nav-toggle" id="nav-toggle"
-              aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-        <span aria-hidden="true"></span>
-      </button>
+      <div class="actions">
+        <a href="login.html">Member Login</a>
+        <a class="btn btn--small" href="request-access.html">Request access</a>
+      </div>
     </nav>
-  </div>
-
-  <div class="mobile-menu" id="mobile-menu">
-    <div class="wrap">
-      <ul>
-        <li><a href="#idea">About</a></li>
-        <li><a href="#explore">What We Explore</a></li>
-        <li><a href="#audience">Who It Is For</a></li>
-        <!-- <li><a href="#member">Join Note Zero</a></li> -->
-      </ul>
-      <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
-      <a class="btn btn-outline" href="engines.html">Engines</a>
-    </div>
   </div>
 </header>
 
 <main id="main">
-  <span id="top"></span>
-
-  <!-- ============================================================
-       HERO — the thesis, stated typographically
-       ============================================================ -->
-  <section class="hero">
+  <section class="hero hero--zero">
+    <span class="zero" aria-hidden="true">0</span>
     <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow-rule" aria-hidden="true"></div>
-          <h1>Before Note 1,<br>there is <em>Note Zero</em>.</h1>
-          <p class="hero-lead">
-            Financial statements begin long before the first note is drafted. They begin with the
-            decisions, judgements and assumptions that determine whether the reporting is technically
-            correct, commercially meaningful and capable of surviving review.
-          </p>
-          <p class="hero-line">Note Zero examines the thinking behind financial reporting.</p>
+      <h1>Before Note 1,<br>there is <span class="mark">Note Zero</span>.</h1>
+      <p>Accounting engines for Ind AS schedules, built around the judgements and assumptions that decide whether your reporting survives review.</p>
+      <div class="cta">
+        <a class="btn" href="request-access.html">Request access</a>
+        <a class="btn btn--ghost" href="engines.html">Explore the engines</a>
+      </div>
 
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="engines.html">
-              Explore Reporting Engines
-            </a>
-            <a class="btn btn-outline" href="#idea">Explore the idea</a>
+      <div class="stage reveal" role="img" aria-label="Illustration of a lease accounting workspace with sample figures">
+        <div class="window">
+          <div class="window__bar"><span>Lease Accounting Engine · Ind AS 116</span><span>Sample data</span></div>
+          <div class="window__body">
+            <div class="window__side">
+              <div class="on">Portfolio</div><div>Lease events</div><div>Disclosures</div><div>Sensitivity</div><div>Governance</div>
+            </div>
+            <div class="window__main">
+              <h3>Office premises, sample lease</h3>
+              <div class="stats">
+                <div class="stat"><span>Lease liability at start</span><strong>₹48,00,000</strong></div>
+                <div class="stat"><span>Discount rate</span><strong>9.00%</strong></div>
+                <div class="stat"><span>Term</span><strong>5 years</strong></div>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <tr><th>Year</th><th>Opening</th><th>Interest</th><th>Payment</th><th>Closing</th></tr>
+                  <tr><td>Year 1</td><td>48,00,000</td><td>4,32,000</td><td>12,34,044</td><td>39,97,956</td></tr>
+                  <tr><td>Year 2</td><td>39,97,956</td><td>3,59,816</td><td>12,34,044</td><td>31,23,728</td></tr>
+                  <tr><td>Year 3</td><td>31,23,728</td><td>2,81,136</td><td>12,34,044</td><td>21,70,820</td></tr>
+                </table>
+              </div>
+            </div>
           </div>
-
-          <!-- <p class="hero-login-wrap">
-            <a class="hero-login" href="engines.html">Explore Reporting Engines</a>
-          </p> -->
         </div>
+      </div>
+      <p class="caption">Illustration with sample figures.</p>
 
-        <!-- Signature device: a notes index that opens one line earlier than usual -->
-        <aside class="notes-index reveal" aria-label="Illustration of a notes index beginning at Note Zero">
-          <p class="notes-index__label">Notes to the financial statements</p>
-
-          <div class="note-zero-row">
-            <span class="n">Note 0 — not printed</span>
-            <span class="t">The treatment chosen. The judgement applied. The assumption relied upon. The disclosure left out.</span>
-          </div>
-
-          <div class="note-row"><span class="n">Note 1</span><span>Material accounting policies</span></div>
-          <div class="note-row"><span class="n">Note 2</span><span>Property, plant and equipment</span></div>
-          <div class="note-row"><span class="n">Note 3</span><span>Leases</span></div>
-          <div class="note-row"><span class="n">Note 4</span><span>Financial instruments</span></div>
-          <div class="note-row"><span class="n">Note 5</span><span>Revenue from contracts</span></div>
-
-          <p class="notes-index__foot">Everything above Note 1 is decided first — and disclosed last.</p>
-        </aside>
+      <div class="standards" aria-label="Standards covered or planned">
+        <span>Ind AS 116</span><span>Ind AS 16</span><span>Ind AS 23</span><span>Ind AS 109</span><span>Ind AS 37</span><span>Schedule III</span>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       0.1 — THE IDEA
-       ============================================================ -->
-  <section class="section" id="idea" aria-labelledby="idea-h">
+  <div class="ticker" aria-label="Questions a reviewer asks"><div><span>Is the extension option reasonably certain?</span><span>Whose borrowing rate is this?</span><span>Would the auditor reach the same term?</span><span>What changed since last year?</span><span>Who approved that assumption?</span><span>What did the disclosure leave out?</span><span aria-hidden="true">Is the extension option reasonably certain?</span><span aria-hidden="true">Whose borrowing rate is this?</span><span aria-hidden="true">Would the auditor reach the same term?</span><span aria-hidden="true">What changed since last year?</span><span aria-hidden="true">Who approved that assumption?</span><span aria-hidden="true">What did the disclosure leave out?</span></div></div>
+  <section class="section" id="try">
     <div class="wrap">
-      <div class="idea-grid">
-        <div class="idea-statement reveal">
-          <span class="ref">0.1 — The idea</span>
-          <h2 id="idea-h">A financial statement begins at Note 1. Financial reporting begins earlier.</h2>
-          <p class="lede">By the time a note is written, the difficult part is already over.</p>
-          <p class="body">
-            The treatment has been selected. The estimate has been made. A position has been taken on
-            substance, and someone has decided what the reader needs to know. The note simply records
-            the outcome.
-          </p>
-          <p class="close">The reasoning that produced it is Note Zero.</p>
+      <div class="head reveal">
+        <h2>Change one assumption.<br><span class="mark">Watch the note move.</span></h2>
+        <p>Drag the discount rate or the lease term. Same rent, same premises, a different balance sheet.</p>
+      </div>
+      <div class="calc reveal">
+        <div class="calc__controls">
+          <label for="rate">Discount rate <output id="rate-out">9.00%</output></label>
+          <input id="rate" type="range" min="6" max="14" step="0.25" value="9">
+          <label for="term">Lease term <output id="term-out">5 years</output></label>
+          <input id="term" type="range" min="2" max="10" step="1" value="5">
+          <p>Sample: ₹12,34,044 paid at the end of each year. Illustration only.</p>
         </div>
-
-        <ol class="questions reveal" aria-label="The questions that precede the notes">
-          <li>What is the economic substance of the transaction?</li>
-          <li>What does the standard actually require — and why?</li>
-          <li>Where does judgement genuinely begin?</li>
-          <li>Is the assumption supportable, or merely convenient?</li>
-          <li>Will the position survive audit and regulatory review?</li>
-          <li>Does the disclosure tell the complete story?</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       0.2 — WHAT NOTE ZERO EXPLORES
-       ============================================================ -->
-  <section class="section" id="explore" aria-labelledby="explore-h">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="ref">0.2 — What we explore</span>
-        <h2 id="explore-h">Six lines of enquiry.</h2>
-        <p>Each one sits between the requirement and the reported number.</p>
-      </div>
-
-      <div class="explore">
-        <article class="explore-item reveal">
-          <span class="idx" aria-hidden="true">01</span>
-          <div>
-            <h3>The story behind the standard</h3>
-            <p>Why a requirement exists, what failure it was written to prevent, and what it quietly assumes about the preparer.</p>
-          </div>
-        </article>
-
-        <article class="explore-item reveal">
-          <span class="idx" aria-hidden="true">02</span>
-          <div>
-            <h3>Judgement before accounting</h3>
-            <p>The estimates, assumptions and elections that shape a number long before it is measured.</p>
-          </div>
-        </article>
-
-        <article class="explore-item reveal">
-          <span class="idx" aria-hidden="true">03</span>
-          <div>
-            <h3>Disclosure beyond compliance</h3>
-            <p>What a set of financial statements communicates once the minimum requirement has been met — and what it fails to.</p>
-          </div>
-        </article>
-
-        <article class="explore-item reveal">
-          <span class="idx" aria-hidden="true">04</span>
-          <div>
-            <h3>Management, auditor, regulator</h3>
-            <p>The same issue, read from three positions with different incentives, different evidence and different consequences.</p>
-          </div>
-        </article>
-
-        <article class="explore-item reveal">
-          <span class="idx" aria-hidden="true">05</span>
-          <div>
-            <h3>Reporting traps</h3>
-            <p>Where technically capable professionals still arrive at an incomplete, unsupported or indefensible conclusion.</p>
-          </div>
-        </article>
-
-        <article class="explore-item reveal">
-          <span class="idx" aria-hidden="true">06</span>
-          <div>
-            <h3>Audit-ready thinking</h3>
-            <p>How to build a position that is reasoned, documented and able to withstand a question asked eighteen months later.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       0.3 — WHO IT IS FOR
-       ============================================================ -->
-  <section class="section" id="audience" aria-labelledby="audience-h">
-    <div class="wrap">
-      <div class="audience reveal">
-        <span class="ref">0.3 — Who it is for</span>
-        <h2 id="audience-h">Note Zero is for professionals who do not stop at the paragraph number.</h2>
-        <p class="body">
-          Reading the requirement is the easy part. The work begins when it has to be applied to a
-          transaction that does not resemble the illustrative example.
-        </p>
-
-        <ul class="audience-list">
-          <li>Why the requirement exists at all</li>
-          <li>How it behaves in a real transaction</li>
-          <li>Where judgement genuinely begins</li>
-          <li>What could reasonably be challenged</li>
-          <li>How the conclusion should be documented</li>
-          <li>How it will be explained to someone who disagrees</li>
-        </ul>
-
-        <div class="audience-tags">
-          <span>CFOs</span><i aria-hidden="true">·</i>
-          <span>Finance Leaders</span><i aria-hidden="true">·</i>
-          <span>Controllers</span><i aria-hidden="true">·</i>
-          <span>Auditors</span><i aria-hidden="true">·</i>
-          <span>Chartered Accountants</span><i aria-hidden="true">·</i>
-          <span>Financial Reporting Professionals</span>
+        <div class="calc__result" aria-live="polite">
+          <span>Lease liability on day one</span>
+          <strong id="liability">₹48,00,000</strong>
+          <div class="calc__split"><div>Year 1 interest<b id="interest">₹4,32,000</b></div><div>Year 1 depreciation<b id="dep">₹9,60,000</b></div></div>
+          <div class="calc__bars" id="bars" role="img" aria-label="Liability balance at the start of each year"></div>
+          <span>Balance at the start of each year</span>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ============================================================
-       0.4 — CONTENT PHILOSOPHY (the single dark moment)
-       ============================================================ -->
-  <section class="section philosophy" aria-labelledby="philosophy-h">
+  <section class="section section--thought"><div class="wrap"><aside class="thought"><b>Margin note 0.1</b><p>The number looks precise. The judgement behind it rarely is.</p></aside></div></section>
+  <section class="section" id="engines">
     <div class="wrap">
-      <div class="philosophy-inner reveal">
-        <span class="ref ref--dark">0.4 — Content philosophy</span>
-        <h2 id="philosophy-h">Not another summary of the standard.</h2>
-        <p>
-          Reproducing the requirement helps no one. It is already available, and it has already been read.
-        </p>
-        <p>
-          Note Zero connects the technical guidance to the things that actually decide the outcome:
-          commercial reality, management judgement, audit scrutiny, and the story the financial
-          statements end up telling — whether or not anyone intended to tell it.
-        </p>
-        <div class="divider" aria-hidden="true"></div>
+      <div class="head reveal">
+        <h2>Working tools for the close.</h2>
+        <p>Each engine takes the inputs you already have, applies the standard and leaves a workpaper an auditor can follow.</p>
+      </div>
+      <div class="cards stagger">
+        <article class="card">
+          <span class="tag">Ind AS 116 · Available</span>
+          <h3>Lease Accounting Engine</h3>
+          <p>Modification events, ROU asset and lease liability schedules, security deposits, restoration provisions, disclosures and an Excel workpaper.</p>
+          <a class="btn btn--ghost" href="engines.html">View engine</a>
+        </article>
+        <article class="card">
+          <span class="tag">Ind AS 16 · 23 · Available</span>
+          <h3>Fixed Asset &amp; Depreciation Engine</h3>
+          <p>Componentisation, Schedule II useful lives, borrowing cost capitalisation, CWIP ageing and impairment triggers, with the tax block alongside.</p>
+          <a class="btn btn--ghost" href="engines.html">View engine</a>
+        </article>
+      </div>
+      <div class="soon stagger">
+        <div><strong>Expected Credit Loss</strong>Ind AS 109 · In progress</div>
+        <div><strong>Deferred Tax &amp; ETR</strong>Ind AS 12 · In progress</div>
+        <div><strong>Cash Flow Statement</strong>Ind AS 7 · In progress</div>
+        <div><strong>Schedule III Pack</strong>Disclosures · In progress</div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       0.5 — MEMBER ACCESS
-       ============================================================ -->
-  <section class="section" id="member" aria-labelledby="member-h">
+  <section class="section section--tint">
     <div class="wrap">
-      <div class="member-grid">
-        <div class="member-copy reveal">
-          <span class="ref">0.5 — Member access</span>
-          <h2 id="member-h">A focused space for serious financial reporting professionals.</h2>
-          <p>
-            Member access is being built now. It is designed to hold considered technical positions,
-            practical interpretations, reporting observations and case-based discussion drawn from real
-            financial reporting decisions — not a course, and not a content feed.
-          </p>
-          <div class="member-cta">
-            <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
-            <a class="btn btn-outline" href="engines.html">Explore Engines</a>
-          </div>
-        </div>
-
-        <div class="member-panel reveal">
-          <h3>Member access is designed to include</h3>
-          <ul>
-            <li>Curated technical positions on Ind AS and financial reporting</li>
-            <li>Practical interpretations, written for application rather than recital</li>
-            <li>Reporting and disclosure observations from live financial statements</li>
-            <li>Selected case-based discussion</li>
-            <li>Downloadable professional resources</li>
-            <li>Members-only notes and updates</li>
-          </ul>
-          <p class="member-note">
-            Nothing here is available yet. Access opens as each element is completed — members are told
-            when, and nothing is announced before it exists.
-          </p>
-        </div>
+      <div class="head reveal"><h2>Explore Note Zero.</h2></div>
+      <div class="grid3 stagger">
+        <a class="tile" href="idea.html"><h3>The idea</h3><p>Why financial reporting begins before Note 1.</p><span>Read the idea →</span></a>
+        <a class="tile" href="audience.html"><h3>Who it is for</h3><p>Professionals who do not stop at the paragraph number.</p><span>See who →</span></a>
+        <a class="tile" href="approach.html"><h3>Our approach</h3><p>The engine calculates. You decide.</p><span>How we work →</span></a>
       </div>
     </div>
   </section>
-
-  <!-- ============================================================
-       0.6 — CLOSING
-       ============================================================ -->
-  <section class="section closing" aria-labelledby="closing-h">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="ref">0.6</span>
-        <h2 id="closing-h">Because the quality of a financial statement is decided before Note 1.</h2>
-        <p>Everything after that is drafting.</p>
-        <div class="btns">
-          <a class="btn btn-primary" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Note Zero</a>
-          <a class="btn btn-outline" href="engines.html">Explore Engines</a>
-        </div>
-        <div class="rule" aria-hidden="true"></div>
+  <section class="section closing">
+    <div class="wrap reveal">
+      <h2>The quality of a financial statement is decided before Note 1.</h2>
+      <p>Everything after that is drafting.</p>
+      <div class="cta">
+        <a class="btn" href="request-access.html">Request access</a>
+        <a class="btn btn--ghost" href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join the community</a>
       </div>
     </div>
   </section>
 </main>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
-<footer class="site-footer">
+<footer class="footer">
   <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="brand-name">Note Zero<span>The thinking before financial reporting</span></span>
-        <p>Before Note 1, there is Note Zero.</p>
-      </div>
-      <ul class="footer-links">
-        <li><button type="button" class="btn btn-outline" data-login-trigger>Member Login</button></li>
-        <li><a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">Join Community</a></li>
-        <li><a href="https://www.linkedin.com/groups/32850004/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html">Terms of Use</a></li>
-      </ul>
+    <div class="footer__grid">
+      <div><a class="brand" href="/"><img src="assest/note-zero-logo.png" alt="">Note Zero</a><p>The thinking before financial reporting.</p></div>
+      <div><h4>Product</h4><ul><li><a href="engines.html">Engines</a></li><li><a href="login.html">Member Login</a></li><li><a href="request-access.html">Request access</a></li></ul></div>
+      <div><h4>Note Zero</h4><ul><li><a href="idea.html">The idea</a></li><li><a href="audience.html">Who it is for</a></li><li><a href="approach.html">Our approach</a></li><li><a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="https://www.linkedin.com/groups/32850004/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Note Zero. All rights reserved.</span>
-      <span class="mono">EVOLVED FROM AUDITEDGE FR</span>
-    </div>
+    <small>© <span id="year">2026</span> Note Zero</small>
   </div>
 </footer>
-
-<!-- ============================================================
-     OPTIONAL MEMBER VIEW — DEVELOPMENT PREVIEW ONLY
-     Hidden unless CONFIG.devPreviewMemberView === true.
-     This is a layout placeholder. It is NOT an authenticated state
-     and must never be shown to a real visitor without a verified
-     response from a real authentication backend.
-     ============================================================ -->
-<div class="member-view" id="member-view" hidden>
-  <div class="wrap">
-    <p class="dev-flag">DEVELOPMENT PREVIEW — NOT AN AUTHENTICATED SESSION</p>
-    <h1>Welcome to Note Zero</h1>
-    <p>Your member resources and selected financial reporting notes will appear here.</p>
-    <ul class="member-nav">
-      <li>Latest Notes</li>
-      <li>Technical Resources</li>
-      <li>Reporting Observations</li>
-      <li>Downloads</li>
-      <li>Account</li>
-      <li>Log out</li>
-    </ul>
-  </div>
-</div>
-
-<noscript>
-  <div class="wrap" style="padding:32px 24px;">
-    <div class="privacy-note">
-      <strong>JavaScript is disabled.</strong> The full page content above is readable, and every link
-      works. Member login requires JavaScript — please
-      <a href="YOUR_MEMBER_ACCESS_LINK">request member access</a> or
-      <a href="https://chat.whatsapp.com/EPJLmjKAnJSDp0kwF1mEdE?mode=wwc">join the community</a> instead.
-    </div>
-  </div>
-</noscript>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rupees = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  const pay = 1234044;
+  let shown = 4800000, frame;
+  const update = () => {
+    const r = $("rate").value / 100, n = +$("term").value;
+    const pv = pay * (1 - Math.pow(1 + r, -n)) / r;
+    $("rate-out").textContent = (r * 100).toFixed(2) + "%";
+    $("term-out").textContent = n + " years";
+    $("interest").textContent = rupees(pv * r);
+    $("dep").textContent = rupees(pv / n);
+    let balance = pv;
+    const bars = $("bars");
+    while (bars.children.length < n) bars.appendChild(document.createElement("i"));
+    while (bars.children.length > n) bars.lastChild.remove();
+    [...bars.children].forEach((bar, i) => {
+      bar.style.height = (balance / pv * 100) + "%";
+      bar.title = "Year " + (i + 1) + ": " + rupees(balance);
+      balance = balance * (1 + r) - pay;
+    });
+    cancelAnimationFrame(frame);
+    const from = shown, start = performance.now();
+    const step = now => {
+      const t = Math.min((now - start) / 350, 1);
+      shown = from + (pv - from) * t;
+      $("liability").textContent = rupees(shown);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+  $("rate").addEventListener("input", update);
+  $("term").addEventListener("input", update);
+  update();
+})();
+</script>
 </body>
 </html>
